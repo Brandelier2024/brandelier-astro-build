@@ -1,146 +1,1663 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import PageHero from '../components/PageHero.astro';
 
-import imgBeanery from '../assets/images/hero/IMG20261012162800.jpg.webp';
-import imgFilm from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.03.19 AM.webp';
-import imgMarketing from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.04.52 AM.webp';
-import imgEcommerce from '../assets/images/hero/IMG20261012162638.jpg.webp';
-import imgSocial from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.05.28 AM.webp';
-import imgBranding from '../assets/images/hero/IMG20261012162747.jpg.webp';
+// Real extracted portfolio & shoot assets
+import imgRadisson from '../assets/images/portfolio/radisson-culinary.webp';
+import imgCulinaryPour from '../assets/images/portfolio/culinary-pour.webp';
+import imgCulinaryBrunch from '../assets/images/portfolio/culinary-brunch.webp';
+import imgPiatto from '../assets/images/portfolio/piatto-cafe.webp';
+import imgCafeBurger from '../assets/images/portfolio/cafe-burger.webp';
+import imgCafeDessert from '../assets/images/portfolio/cafe-dessert.webp';
+import imgJackDaniels from '../assets/images/portfolio/event-jack-daniels.webp';
+import imgLiquidIv from '../assets/images/portfolio/event-liquid-iv.webp';
+import imgPodcast from '../assets/images/portfolio/podcast-studio.webp';
+import imgAcoustic from '../assets/images/portfolio/live-acoustic.webp';
+import imgHritik from '../assets/images/portfolio/hritik-nahar.webp';
+import imgHritikReels from '../assets/images/portfolio/hritik-reels.webp';
+import imgValencia from '../assets/images/portfolio/valencia-packaging.webp';
+import imgValenciaSoap from '../assets/images/portfolio/valencia-soap.webp';
+import imgValenciaDieline from '../assets/images/portfolio/valencia-dieline.webp';
+import imgMeridian from '../assets/images/portfolio/meridian-reels.webp';
+import imgMeridian2 from '../assets/images/portfolio/meridian-reels-2.webp';
 
-const projects = [
-  { title: 'Beanery Café', category: 'Content Production', image: imgBeanery, desc: 'Full content production including photography, videography, and social media content for this premium café brand.' },
-  { title: 'Brand Film Production', category: 'Videography', image: imgFilm, desc: 'Cinematic brand films crafted to tell compelling stories and connect with audiences emotionally.' },
-  { title: 'Digital Marketing Campaign', category: 'Performance Marketing', image: imgMarketing, desc: 'Data-driven performance campaigns delivering measurable ROI across multiple channels.' },
-  { title: 'E-commerce Website', category: 'Web Development', image: imgEcommerce, desc: 'Custom e-commerce platforms designed for conversion with seamless user experiences.' },
-  { title: 'Social Media Growth', category: 'Social Media', image: imgSocial, desc: 'Strategic social media management driving community growth and brand engagement.' },
-  { title: 'Brand Identity Design', category: 'Brand Design', image: imgBranding, desc: 'Complete brand identity systems including logos, typography, color palettes, and guidelines.' },
+// Existing verified studio/BTS assets
+import imgStrategy from '../assets/images/portfolio/lead-gen.png';
+import imgWebDev from '../assets/images/portfolio/SEO_Social_Growth_transparent.webp';
+
+interface CaseStudyColors {
+  bg: string;
+  text?: string;
+  muted?: string;
+  accent?: string;
+  heading?: string;
+  tag?: string;
+  bullet?: string;
+  border?: string;
+  tileBg?: string;
+}
+
+interface CaseStudy {
+  client: string;
+  tagline: string;
+  category: string;
+  colors: CaseStudyColors;
+  images: { src: ImageMetadata; alt: string }[];
+  metrics: { value: string; label: string; tag?: string }[];
+  services: string[];
+  results: string[];
+}
+
+const caseStudies: CaseStudy[] = [
+  {
+    client: 'Meridian Ice Cream',
+    tagline: 'Content Game',
+    category: 'Content & Reels',
+    colors: {
+      bg: '#E00B2E',
+      text: '#FFFFFF',
+      muted: 'rgba(255, 255, 255, 0.88)',
+      accent: '#FDE4E8',
+      heading: '#FDE4E8',
+      tag: '#FFBC7D',
+      bullet: '#FFBC7D',
+      border: 'rgba(253, 228, 232, 0.3)',
+      tileBg: 'rgba(255, 255, 255, 0.1)',
+    },
+    images: [
+      { src: imgMeridian, alt: 'Meridian Ice Cream Instagram reels grid' },
+      { src: imgMeridian2, alt: 'Meridian Ice Cream viral campaign reels' },
+    ],
+    metrics: [
+      { value: '1.64M+', label: 'Organic Views (10 Nov – 9 Dec)', tag: '+54.3% · 100% Organic' },
+      { value: '11,236', label: 'Total Followers', tag: '+2.1% vs 9 Nov' },
+      { value: '+233', label: 'Organic Net Followers', tag: '10 Nov – 9 Dec' },
+    ],
+    services: [
+      'Increased brand visibility through reels by 80%',
+      'Implemented and strategized meme-based content',
+      'Created videos featuring brand faces to enhance relatability',
+      'Produced vibrant, poppy videos paired with trending audio',
+    ],
+    results: [
+      '1,642,813 views between 10 Nov and 9 Dec (+54.3% growth) — 100% organic reach',
+      'Grew total community to 11,236 followers (+233 net new organically)',
+      'Average of 1.1 Lakh organic views per video for IP content',
+    ],
+  },
+  {
+    client: 'Valencia Skincare',
+    tagline: 'Packaging & Brand Identity',
+    category: 'Packaging & Brand',
+    colors: {
+      bg: '#0b2420',
+      text: '#f4f7ff',
+      muted: 'rgba(244, 247, 255, 0.8)',
+      accent: '#6ee7b7',
+      heading: '#6ee7b7',
+      tag: '#ebad74',
+      bullet: '#6ee7b7',
+    },
+    images: [
+      { src: imgValencia, alt: 'Valencia Skincare Cool Breeze Body Butter packaging' },
+      { src: imgValenciaSoap, alt: 'Valencia Skincare handmade soap kraft packaging' },
+      { src: imgValenciaDieline, alt: 'Valencia Skincare packaging dieline structure' },
+    ],
+    metrics: [
+      { value: 'End-to-End', label: 'Product Packaging', tag: 'Print-Ready' },
+      { value: 'Brand Book', label: 'Visual Guidelines', tag: 'Identity System' },
+      { value: 'D2C', label: 'Homegrown Positioning', tag: 'Bodycare' },
+    ],
+    services: [
+      'Designed bespoke product packaging and print dielines',
+      'Established brand positioning as a homegrown bodycare label',
+      'Drafted visual design concepts and comprehensive brand guidelines',
+      'Built a cohesive social media visual theme',
+    ],
+    results: [
+      'Distinctive, shelf-ready identity in the D2C bodycare market',
+      'Unified packaging and digital presence across every touchpoint',
+      'Clear design system built for future SKU launches',
+    ],
+  },
+  {
+    client: 'The Brewyard',
+    tagline: 'Organic Brand Launch',
+    category: 'Content & Reels',
+    colors: {
+      bg: '#fff5ed',
+      text: '#2d1d12',
+      muted: '#574a41',
+      accent: '#2d1d12',
+      heading: '#2d1d12',
+      tag: '#81776f',
+      bullet: '#2d1d12',
+      border: '#eadccd',
+      tileBg: 'rgba(255, 255, 255, 0.75)',
+    },
+    images: [
+      { src: imgCafeBurger, alt: 'The Brewyard gourmet food photography' },
+      { src: imgCafeDessert, alt: 'The Brewyard artisanal dessert styling' },
+    ],
+    metrics: [
+      { value: '129.7K', label: 'Views (10 Nov – 9 Dec)', tag: '+26.5% vs 9 Nov' },
+      { value: '1,337', label: 'Total Followers', tag: '+3.0% vs 9 Nov' },
+      { value: '+40', label: 'Net Followers', tag: '10 Nov – 9 Dec' },
+    ],
+    services: [
+      'Launched a brand-new hospitality identity from scratch',
+      'Created organic hype through reels, stories, and launch teasers',
+      'Directed food and ambience shoots tailored for local discovery',
+    ],
+    results: [
+      '129,748 views in 30 days (10 Nov – 9 Dec, +26.5% growth)',
+      'Grew community to 1,337 followers (+40 net new in 30 days)',
+      'Strong early footfall awareness and sustained local engagement',
+    ],
+  },
+  {
+    client: 'Piatto Café',
+    tagline: 'Café & Menu Photography',
+    category: 'Photography & Production',
+    colors: {
+      bg: '#14100c',
+      text: '#f2eadf',
+      muted: 'rgba(242, 234, 223, 0.78)',
+      accent: '#c57d4c',
+      heading: '#d0ab8c',
+      tag: '#c57d4c',
+      bullet: '#c57d4c',
+      border: 'rgba(208, 171, 140, 0.24)',
+      tileBg: 'rgba(197, 125, 76, 0.08)',
+    },
+    images: [
+      { src: imgPiatto, alt: 'Piatto Café poached egg avocado toast shoot' },
+      { src: imgCulinaryBrunch, alt: 'Piatto Café signature brunch plate photography' },
+    ],
+    metrics: [
+      { value: 'Menu', label: 'Visual Overhaul', tag: 'F&B Shoot' },
+      { value: 'Social', label: 'Feed & Reels Assets', tag: 'Editorial' },
+      { value: 'Hospitality', label: 'Brand Styling', tag: 'Pune' },
+    ],
+    services: [
+      'Styled signature brunch dishes and plated café specials',
+      'Captured natural-light and moody table-top photography',
+      'Delivered ready-to-publish visual assets for social and listings',
+    ],
+    results: [
+      'Cohesive, appetizing visual identity across Instagram and menus',
+      'Higher visual engagement on signature dish features',
+      'Consistent photography standard for seasonal menu drops',
+    ],
+  },
+  {
+    client: 'Radisson Blu Hotel & Spa, Nashik',
+    tagline: 'Culinary Photography',
+    category: 'Photography & Production',
+    colors: {
+      bg: '#1D2D4F',
+      text: '#F5F2EB',
+      muted: 'rgba(234, 229, 216, 0.82)',
+      accent: '#D3CBB5',
+      heading: '#D3CBB5',
+      tag: '#D3CBB5',
+      bullet: '#D3CBB5',
+      border: 'rgba(211, 203, 181, 0.24)',
+      tileBg: 'rgba(234, 229, 216, 0.08)',
+    },
+    images: [
+      { src: imgRadisson, alt: 'Radisson Blu Nashik fine-dining culinary spread' },
+      { src: imgCulinaryPour, alt: 'Radisson Blu Nashik artisanal food styling shot' },
+    ],
+    metrics: [
+      { value: '5-Star', label: 'Hospitality Shoot', tag: 'Nashik' },
+      { value: 'Editorial', label: 'Art Direction', tag: 'Food Styling' },
+      { value: 'Multi-Use', label: 'Menu & Ad Assets', tag: 'High-Res' },
+    ],
+    services: [
+      'On-location editorial food styling and moody lighting setup',
+      'High-resolution culinary photography for menus and campaigns',
+      'Visual direction tailored to luxury hospitality dining',
+    ],
+    results: [
+      'Scroll-stopping hero imagery built for hospitality ads and menus',
+      'Elevated dining perception across digital and print channels',
+      'Reusable signature dish visual library',
+    ],
+  },
+  {
+    client: 'Hritik Nahar',
+    tagline: 'Influencer Growth Story',
+    category: 'Social Media Growth',
+    colors: {
+      bg: '#1A0F24',
+      text: '#FFFFFF',
+      muted: 'rgba(255, 255, 255, 0.82)',
+      accent: '#E1306C',
+      heading: '#F77737',
+      tag: '#FCAF45',
+      bullet: '#E1306C',
+      border: 'rgba(225, 48, 108, 0.28)',
+      tileBg: 'rgba(225, 48, 108, 0.08)',
+    },
+    images: [
+      { src: imgHritikReels, alt: 'Hritik Nahar viral finance reels grid' },
+      { src: imgHritik, alt: 'Hritik Nahar verified Instagram profile at 113K followers' },
+    ],
+    metrics: [
+      { value: '12K → 113K+', label: 'Instagram Followers', tag: '9.4x Growth' },
+      { value: '6 Months', label: 'Scale Timeframe', tag: 'Organic Momentum' },
+      { value: '500+', label: 'Community Members', tag: 'Owned Channel' },
+    ],
+    services: [
+      'Full-stack social media marketing and content strategy',
+      'Focused scripts on trending trading and finance topics',
+      'Shot engaging indoor and outdoor short-form videos',
+    ],
+    results: [
+      'Scaled Instagram from 12K to 113K+ followers in 6 months',
+      'Launched an engaged Instagram broadcast community (500+ users)',
+      'Consistent 24K–242K+ views on topical market reels',
+    ],
+  },
+  {
+    client: 'Performance & Lead Generation',
+    tagline: 'Paid Media & ROAS Engine',
+    category: 'Performance & SEO',
+    colors: {
+      bg: '#E05B0F',
+      text: '#FFFFFF',
+      muted: 'rgba(255, 255, 255, 0.9)',
+      accent: '#FFE4CC',
+      heading: '#FFE4CC',
+      tag: '#FFF1E0',
+      bullet: '#FFFFFF',
+      border: 'rgba(255, 255, 255, 0.28)',
+      tileBg: 'rgba(0, 0, 0, 0.14)',
+    },
+    images: [
+      { src: imgStrategy, alt: 'Brandelier performance marketing strategy team' },
+    ],
+    metrics: [
+      { value: '18X', label: 'Peak ROAS', tag: '₹75L+ 6-Mo Rev' },
+      { value: '13.56%', label: 'Google Ads CTR', tag: '5.72K Clicks' },
+      { value: '2M+', label: 'Campaign Views', tag: '10K+ Followers' },
+    ],
+    services: [
+      'Performance-driven creatives paired with structured Meta & Google Ads',
+      'Intent-based audience segmentation and retargeting funnels',
+      'Continuous CPL, CTR, and ROAS optimization across campaigns',
+    ],
+    results: [
+      '₹20L+ single-month and ₹75L+ 6-month cumulative campaign revenue',
+      'Delivered up to 18X Return on Ad Spend (ROAS)',
+      '2M+ brand awareness views and 10,000+ community followers',
+    ],
+  },
+  {
+    client: 'Organic Search & Technical SEO',
+    tagline: 'Compounding Search Growth',
+    category: 'Performance & SEO',
+    colors: {
+      bg: '#00003E',
+      text: '#f4f7ff',
+      muted: 'rgba(244, 247, 255, 0.8)',
+      accent: '#dd2eb8',
+      heading: '#3f9ae6',
+      tag: '#ebad74',
+      bullet: '#dd2eb8',
+    },
+    images: [
+      { src: imgWebDev, alt: 'Brandelier technical SEO and analytics workflow' },
+    ],
+    metrics: [
+      { value: '25K → 45K', label: 'Organic Users', tag: 'GA4 Growth' },
+      { value: '43K', label: 'New Users', tag: 'Search + Referral' },
+      { value: 'Full-Stack', label: 'Tech + Content', tag: 'Multi-Channel' },
+    ],
+    services: [
+      'Resolved technical SEO issues and optimized page metadata',
+      'Built high-quality follow backlinks on industry-relevant domains',
+      'Scaled blogs, case studies, YouTube videos, and LinkedIn newsletters',
+    ],
+    results: [
+      'Nearly doubled organic website users from 25K to 45K',
+      'Sustained new-user acquisition across search and content channels',
+      'Stronger keyword rankings and higher non-paid discovery',
+    ],
+  },
 ];
 
-const categories = ['All', 'Content Production', 'Videography', 'Performance Marketing', 'Web Development', 'Social Media', 'Brand Design'];
+
+const categories = [
+  'All',
+  'Content & Reels',
+  'Social Media Growth',
+  'Packaging & Brand',
+  'Photography & Production',
+  'Performance & SEO',
+];
+
+const galleryItems = [
+  {
+    image: imgRadisson,
+    title: 'Radisson Blu Hotel & Spa',
+    tag: 'Culinary Photography',
+    wide: true,
+  },
+  {
+    image: imgCulinaryPour,
+    title: 'Artisanal Food Styling',
+    tag: 'Editorial Shoot',
+    wide: false,
+  },
+  {
+    image: imgPiatto,
+    title: 'Piatto Café',
+    tag: 'Menu & Social Shoot',
+    wide: false,
+  },
+  {
+    image: imgJackDaniels,
+    title: "Jack Daniel's Activation",
+    tag: 'Event Coverage',
+    wide: false,
+  },
+  {
+    image: imgPodcast,
+    title: 'Creator & Founder Podcasts',
+    tag: 'Studio Production',
+    wide: false,
+  },
+  {
+    image: imgCafeBurger,
+    title: 'Gourmet Café Campaign',
+    tag: 'Food Photography',
+    wide: false,
+  },
+  {
+    image: imgLiquidIv,
+    title: 'Liquid I.V. Bar Experience',
+    tag: 'Live Activation',
+    wide: false,
+  },
+  {
+    image: imgCulinaryBrunch,
+    title: 'Hospitality Brunch Series',
+    tag: 'Commercial Shoot',
+    wide: false,
+  },
+  {
+    image: imgAcoustic,
+    title: 'Live Acoustic Sessions',
+    tag: 'Brand Film',
+    wide: false,
+  },
+];
+
+const industries = [
+  'Hospitality',
+  'Corporate',
+  'Education',
+  'Clothing',
+  'Fintech',
+  'Cosmetics',
+  'Influencer',
+  'Manufacturing',
+];
+
+const clientLogoModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/portfolio/clients/*.webp',
+  { eager: true }
+);
+
+const brandworkClientEntries: [string, string][] = [
+  ['radisson-blu', 'Radisson Blu Hotel & Spa Nashik'],
+  ['allen-solly', 'Allen Solly'],
+  ['meridian-ice-cream', 'Meridian Ice Cream'],
+  ['kaka-halwai', 'Kaka Halwai'],
+  ['piatto-cafe', 'Piatto Café'],
+  ['beanery-cafe', 'Beanery Café & Eatery'],
+  ['aissms', 'AISSMS Pune'],
+  ['chillerz', 'Chillerz'],
+  ['the-brewyard', 'The Brewyard'],
+  ['barjockey', 'Barjockey'],
+  ['barjockey-institute', 'Barjockey Bartending Institute'],
+  ['project-biryani', 'Project Biryani'],
+  ['kebab-e-ishq', 'Kebab-e-Ishq'],
+  ['qubehr', 'QubeHR'],
+  ['boondocks', 'Boondocks'],
+  ['9h-car-care', '9H Car Care'],
+  ['coco-palms-resort', 'Coco Palms Resort'],
+  ['quickqarz', 'QuickQarz'],
+  ['av-legal', 'AV Legal Associates'],
+  ['purnabramha', 'Purnabramha'],
+  ['applycup', 'ApplyCup'],
+  ['orrion-cars', 'Orrion Cars'],
+  ['hotel-vasudev', 'Hotel Vasudev'],
+  ['charlies-deck', "Charlie's Deck"],
+  ['the-nook', 'The Nook All Day Dining'],
+  ['gic', 'GIC'],
+  ['ks-kitchen', 'K&S Kitchen'],
+  ['shri-shahu-mandir', 'Shri Shahu Mandir Mahavidyalaya'],
+  ['abmsp-pune', 'Akhil Bharatiya Maratha Shikshan Parishad, Pune'],
+  ['apcoer-pune', 'APCOE&R Pune'],
+  ['apcoa-pune', 'APCOA Pune'],
+  ['yclc', 'YCLC'],
+  ['abmsp-engineering', 'Shri Namdevrao Suryawanshi ITI, Pune'],
+  ['rajarshi-shahu-bank', 'Rajarshi Shahu Sahakari Bank Ltd, Pune'],
+  ['face-and-tone', 'Tact & Tone'],
+  ['bar-baraati', 'Bar Baraati'],
+  ['honeycomb', 'Honeycomb'],
+  ['darbar', 'Darbar'],
+  ['sspl', 'SSPL'],
+  ['mio', 'Mio'],
+  ['lilly-cafe', 'Lilly Cafe Shop'],
+  ['astrogenie', 'Astrogenie'],
+  ['shri-sai-holidays', 'Shri Sai Holidays'],
+  ['rio-kitchen', 'Rio Kitchen & Bar'],
+];
+
+const brandworkClients = brandworkClientEntries
+  .map(([slug, name]) => {
+    const mod = clientLogoModules[`../assets/images/portfolio/clients/${slug}.webp`];
+    return mod ? { name, logo: mod.default } : null;
+  })
+  .filter((item): item is { name: string; logo: ImageMetadata } => item !== null);
+
+const portfolioSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Portfolio – Creative Work & Case Studies | Brandelier Pune',
+      url: 'https://brandelier.in/portfolio',
+      description:
+        'Explore Brandelier Media Works case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing in Pune.',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://brandelier.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Portfolio', item: 'https://brandelier.in/portfolio' },
+      ],
+    },
+  ],
+};
 ---
 
-<Layout title="Portfolio – Creative Work by Brandelier" description="Explore our portfolio of digital marketing, web development, branding, and content production projects.">
+<Layout
+  title="Portfolio – Case Studies & Creative Work in Pune | Brandelier"
+  description="Explore Brandelier Media Works' portfolio — real case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(portfolioSchema)} />
 
   <PageHero
     title="Work that"
     highlight="speaks."
-    description="A selection of projects that showcase our craft, creativity, and commitment to results."
+    description="Real campaigns, commercial shoots, packaging systems, and measurable growth delivered for ambitious brands across Pune and beyond."
     breadcrumb={[{ label: 'Portfolio', href: '/portfolio' }]}
   />
 
+  <!-- 01: Case Studies -->
   <section class="portfolio-section">
-    <div class="filter-bar">
-      {categories.map((cat, i) => (
-        <button class:list={['filter-btn', { active: i === 0 }]} data-filter={cat}>{cat}</button>
-      ))}
+    <div class="portfolio-header-wrap">
+      <div class="section-intro">
+        <div>
+          <p class="section-label">01 — Selected Case Studies</p>
+          <h2>Results you can <em>measure.</em></h2>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter case studies by category">
+        {categories.map((cat, i) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: i === 0 }]}
+            data-filter={cat}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
     </div>
 
-    <div class="portfolio-grid">
-      {projects.map(project => (
-        <article class="portfolio-card" data-category={project.category}>
-          <div class="card-image">
-            <Image src={project.image} alt={project.title} width={700} height={500} loading="lazy" />
-            <div class="card-overlay">
-              <span class="card-cat">{project.category}</span>
+    <div class="showcase-list" id="showcase-stack">
+      {caseStudies.map((study, idx) => (
+        <article
+          class="showcase-panel"
+          data-category={study.category}
+          style={[
+            `z-index: ${idx + 1}`,
+            `--panel-bg: ${study.colors.bg}`,
+            study.colors.text && `--panel-text: ${study.colors.text}`,
+            study.colors.muted && `--panel-muted: ${study.colors.muted}`,
+            study.colors.accent && `--panel-accent: ${study.colors.accent}`,
+            study.colors.heading && `--panel-heading: ${study.colors.heading}`,
+            study.colors.tag && `--panel-tag: ${study.colors.tag}`,
+            study.colors.bullet && `--panel-bullet: ${study.colors.bullet}`,
+            study.colors.border && `--panel-border: ${study.colors.border}`,
+            study.colors.tileBg && `--panel-tile-bg: ${study.colors.tileBg}`,
+          ]
+            .filter(Boolean)
+            .join('; ')}
+        >
+          <div class="showcase-panel-inner">
+            <!-- Left: Adaptive 1–3 Image Collage (preserves every image's natural shape) -->
+            <div class="showcase-media" data-count={study.images.length}>
+              {study.images.length === 3 ? (
+                <>
+                  <figure class="media-slot media-primary">
+                    <Image
+                      src={study.images[0].src}
+                      alt={study.images[0].alt}
+                      width={study.images[0].src.width}
+                      height={study.images[0].src.height}
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                    />
+                  </figure>
+                  <div class="media-stack">
+                    {study.images.slice(1).map((img) => (
+                      <figure class="media-slot">
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          width={img.src.width}
+                          height={img.src.height}
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                study.images.map((img) => (
+                  <figure class="media-slot">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.src.width}
+                      height={img.src.height}
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                    />
+                  </figure>
+                ))
+              )}
             </div>
-          </div>
-          <div class="card-content">
-            <h3>{project.title}</h3>
-            <p>{project.desc}</p>
+
+            <!-- Right: Editorial Header + KPI Stat Tiles + Services / Results (CONTENT GAME alignment) -->
+            <div class="showcase-info">
+              <div class="showcase-meta-row">
+                <span class="showcase-index">
+                  {String(idx + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
+                </span>
+                <span class="showcase-cat">{study.category}</span>
+              </div>
+
+              <p class="showcase-tagline">{study.tagline}</p>
+              <h3>{study.client}</h3>
+              <div class="showcase-rule" aria-hidden="true"></div>
+
+              <!-- KPI Stat Tiles (CampaignAnalytics-inspired) -->
+              <div class="showcase-kpis">
+                {study.metrics.map((metric) => (
+                  <div class="showcase-kpi-tile">
+                    {metric.tag && <span class="kpi-tag">{metric.tag}</span>}
+                    <strong class="kpi-num">{metric.value}</strong>
+                    <span class="kpi-lbl">{metric.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <!-- 2-Column Breakdown: Services Provided & Results -->
+              <div class="showcase-columns">
+                <div class="showcase-col">
+                  <h4>Services Provided</h4>
+                  <ul>
+                    {study.services.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="showcase-col">
+                  <h4>Results</h4>
+                  <ul>
+                    {study.results.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
       ))}
     </div>
   </section>
 
+  <!-- 02: Visual Production Gallery (Dark Showcase Band) -->
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <div>
+        <p class="section-label dark-label">02 — Visual Production</p>
+        <h2 class="dark-heading">Shoots, films &amp;<br /><em>craft in frame.</em></h2>
+      </div>
+      <p class="gallery-sub">
+        From 5-star culinary photography to live brand activations and studio podcasts — every frame is built to stop the scroll.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      {galleryItems.map((item) => (
+        <figure class="gallery-card">
+          <Image
+            src={item.image}
+            alt={`${item.title} – ${item.tag}`}
+            width={item.image.width}
+            height={item.image.height}
+            loading="lazy"
+          />
+          <figcaption class="gallery-caption">
+            <span class="gallery-tag">{item.tag}</span>
+            <span class="gallery-title">{item.title}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03: Industries & Brandwork -->
+  <section class="brandwork-section">
+    <div class="brandwork-block">
+      <div class="brandwork-head">
+        <p class="section-label">03 — Industries We Serve</p>
+        <h2>Built for brands<br /><em>across sectors.</em></h2>
+      </div>
+
+      <div class="industries-grid">
+        {industries.map((industry, idx) => (
+          <div class="industry-item">
+            <span class="industry-num">{String(idx + 1).padStart(2, '0')}</span>
+            <span class="industry-name">{industry}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="brandwork-divider" aria-hidden="true"></div>
+
+    <div class="brandwork-block">
+      <div class="brandwork-head">
+        <p class="section-label">04 — Brandwork</p>
+        <h2>Brands that <em>trusted us.</em></h2>
+      </div>
+
+      <div class="clients-grid">
+        {brandworkClients.map((client) => (
+          <figure class="client-cell" title={client.name}>
+            <Image
+              src={client.logo}
+              alt={`${client.name} logo`}
+              width={client.logo.width}
+              height={client.logo.height}
+              loading="lazy"
+            />
+            <figcaption class="sr-only">{client.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <section class="portfolio-cta">
-    <p class="section-label">Like what you see?</p>
-    <h2>Let's create something<br /><em>amazing together.</em></h2>
-    <a href="/contact-us" class="cta-button">Start a Project <span aria-hidden="true">↗</span></a>
+    <p class="section-label dark-label">Like what you see?</p>
+    <h2 class="dark-heading">Let's create something<br /><em>amazing together.</em></h2>
+    <div class="cta-actions">
+      <a href="/contact-us" class="cta-button">
+        Start a Project <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 </Layout>
 
 <script>
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.portfolio-card').forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'All' || cat === filter) {
-          (card as HTMLElement).style.display = '';
-          (card as HTMLElement).style.animation = 'fadeUp .4s ease forwards';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let stackMm: gsap.MatchMedia | null = null;
+
+  /**
+   * If a showcase panel is taller than the viewport (common on smaller screens),
+   * offset its sticky `top` negatively so the user scrolls through the entire
+   * panel's content before it pins and gets overlaid by the next panel.
+   */
+  function updateStickyOffsets() {
+    const vh = window.innerHeight;
+    document.querySelectorAll<HTMLElement>('.showcase-panel').forEach((panel) => {
+      if (panel.style.display === 'none') return;
+      const overflow = Math.max(0, Math.ceil(panel.offsetHeight - vh));
+      panel.style.top = overflow > 0 ? `${-overflow}px` : '0px';
+    });
+  }
+
+  function buildStackAnimations() {
+    if (stackMm) {
+      stackMm.revert();
+      stackMm = null;
+    }
+
+    updateStickyOffsets();
+
+    const visiblePanels = Array.from(
+      document.querySelectorAll<HTMLElement>('.showcase-panel')
+    ).filter((el) => el.style.display !== 'none');
+
+    // Reset any inline GSAP transforms on all inner wrappers first
+    document.querySelectorAll<HTMLElement>('.showcase-panel-inner').forEach((inner) => {
+      gsap.set(inner, { clearProps: 'transform,opacity' });
+    });
+
+    if (visiblePanels.length < 2) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    stackMm = gsap.matchMedia();
+    stackMm.add('(prefers-reduced-motion: no-preference)', () => {
+      const tweens: gsap.core.Tween[] = [];
+
+      visiblePanels.forEach((panel, idx) => {
+        if (idx >= visiblePanels.length - 1) return;
+        const inner = panel.querySelector<HTMLElement>('.showcase-panel-inner');
+        const nextPanel = visiblePanels[idx + 1];
+        if (!inner || !nextPanel) return;
+
+        const tween = gsap.to(inner, {
+          scale: 0.94,
+          opacity: 0.35,
+          y: -22,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextPanel,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+        tweens.push(tween);
+      });
+
+      return () => {
+        tweens.forEach((t) => {
+          t.scrollTrigger?.kill();
+          t.kill();
+        });
+      };
+    });
+
+    ScrollTrigger.refresh();
+  }
+
+  let resizeTimer: number | null = null;
+  function handleResize() {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      updateStickyOffsets();
+      ScrollTrigger.refresh();
+    }, 120);
+  }
+
+  function initPortfolioPage() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const panels = document.querySelectorAll<HTMLElement>('.showcase-panel');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const filter = btn.getAttribute('data-filter');
+        panels.forEach((panel) => {
+          const cat = panel.getAttribute('data-category');
+          panel.style.display = filter === 'All' || cat === filter ? '' : 'none';
+        });
+
+        buildStackAnimations();
       });
     });
+
+    // Recompute sticky offsets once lazy images inside panels finish loading
+    document.querySelectorAll<HTMLImageElement>('#showcase-stack img').forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener('load', () => {
+          updateStickyOffsets();
+          ScrollTrigger.refresh();
+        }, { once: true });
+      }
+    });
+
+    buildStackAnimations();
+  }
+
+  window.addEventListener('resize', handleResize, { passive: true });
+  window.addEventListener('load', () => {
+    updateStickyOffsets();
+    ScrollTrigger.refresh();
+  });
+  document.addEventListener('DOMContentLoaded', initPortfolioPage);
+  document.addEventListener('astro:page-load', initPortfolioPage);
+  document.addEventListener('astro:before-swap', () => {
+    window.removeEventListener('resize', handleResize);
+    stackMm?.revert();
+    stackMm = null;
   });
 </script>
 
 <style>
-  .section-label { font-family: var(--font-body); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  h2 { font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 6rem); font-weight: 500; letter-spacing: -.06em; line-height: 0.98; padding-bottom: 0.12em; overflow: visible; margin: 1.25rem 0 0; }
-  h2 em { color: var(--pink); font-style: normal; }
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 1rem;
+    text-align: left;
+  }
 
-  .portfolio-section { padding: 5rem 10vw; }
+  .dark-label {
+    color: var(--blue-bell);
+  }
 
-  /* Filter */
-  .filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 3rem; }
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    padding-bottom: 0.1em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  h2 em {
+    color: var(--pink);
+    font-style: normal;
+  }
+
+  .dark-heading {
+    color: var(--paper);
+  }
+
+  /* --------------------------------------------------------
+     1. Selected Case Studies (Full-Width Sticky Stacking Panels)
+     -------------------------------------------------------- */
+  .portfolio-section {
+    padding: 5.5rem 0 0;
+    background: var(--paper);
+    overflow: visible;
+  }
+
+  .portfolio-header-wrap {
+    padding: 0 10vw 3rem;
+  }
+
+  .section-intro {
+    margin-bottom: 2.25rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0;
+  }
+
   .filter-btn {
-    font-family: var(--font-body); font-size: .7rem;
-    letter-spacing: .08em; text-transform: uppercase;
-    padding: .6rem 1.2rem; border: 1px solid var(--line);
-    border-radius: 100px; background: transparent;
-    color: var(--muted); cursor: pointer;
-    transition: all .2s;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
-  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-  /* Grid */
-  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .portfolio-card {
-    border: 1px solid var(--line); border-radius: 16px;
-    overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s;
+  .filter-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
   }
-  .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,62,.08); border-color: var(--pink); }
-  .card-image { position: relative; height: 260px; overflow: hidden; }
-  .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-  .portfolio-card:hover .card-image img { transform: scale(1.05); }
-  .card-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,62,.7), transparent);
-    display: flex; align-items: flex-end; padding: 1.5rem;
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
   }
-  .card-cat {
-    font-family: var(--font-body); font-size: .65rem;
-    letter-spacing: .12em; text-transform: uppercase;
+
+  /* --------------------------------------------------------
+     Full-Width Adaptive Stacking Showcase Panels
+     -------------------------------------------------------- */
+  .showcase-list {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .showcase-panel {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--panel-bg, var(--ink));
+    color: var(--panel-text, var(--paper));
+    border-top: 1px solid var(--panel-border, rgba(244, 247, 255, 0.14));
+    box-shadow: 0 -24px 60px rgba(0, 0, 24, 0.48);
+    display: flex;
+    align-items: center;
+    padding: 7rem 6vw 3.5rem;
+    will-change: transform;
+  }
+
+  .showcase-panel-inner {
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 4vw;
+    align-items: center;
+    transform-origin: center top;
+    will-change: transform, opacity;
+  }
+
+  /* Adaptive 1–3 image container: each frame hugs its image's exact natural shape */
+  .showcase-media {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .showcase-media[data-count="1"] {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-media[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+  }
+
+  .showcase-media[data-count="3"] {
+    grid-template-columns: minmax(0, auto) minmax(0, auto);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .media-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .media-slot {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    display: inline-flex;
+  }
+
+  .media-slot img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(520px, 64vh);
+    display: block;
+  }
+
+  .media-stack .media-slot img {
+    max-height: min(255px, 31vh);
+  }
+
+  /* Right editorial & stats panel */
+  .showcase-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .showcase-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .showcase-index {
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--panel-heading, var(--blue-bell));
+  }
+
+  .showcase-cat {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--panel-tag, var(--caramel));
+  }
+
+  .showcase-tagline {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--panel-accent, var(--pink));
+    margin: 0 0 0.45rem;
+    text-align: left;
+  }
+
+  .showcase-info h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.55rem, 2.8vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--panel-text, var(--paper));
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .showcase-rule {
+    width: 100%;
+    height: 1px;
+    background: var(--panel-border, rgba(244, 247, 255, 0.16));
+    margin: 1.5rem 0;
+  }
+
+  /* KPI Stat Tiles (CampaignAnalytics visual style) */
+  .showcase-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .showcase-kpi-tile {
+    min-width: 0;
+    background: var(--panel-tile-bg, rgba(244, 247, 255, 0.045));
+    border: 1px solid var(--panel-border, rgba(63, 154, 230, 0.22));
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .kpi-tag {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--panel-tag, var(--caramel));
+  }
+
+  .kpi-num {
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.45vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--panel-text, var(--paper));
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .kpi-lbl {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: var(--panel-muted, rgba(244, 247, 255, 0.65));
+    line-height: 1.3;
+  }
+
+  /* 2-Column Services + Results (CONTENT GAME alignment) */
+  .showcase-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--panel-border, rgba(244, 247, 255, 0.12));
+  }
+
+  .showcase-col h4 {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--panel-heading, var(--blue-bell));
+    margin: 0 0 0.85rem;
+  }
+
+  .showcase-col ul,
+  .showcase-col ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .showcase-col li {
+    position: relative;
+    padding-left: 1rem;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--panel-muted, rgba(244, 247, 255, 0.8));
+    text-align: left;
+  }
+
+  .showcase-col li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--panel-bullet, var(--panel-accent, var(--pink)));
+  }
+
+  .showcase-col ol li::marker {
+    color: var(--panel-bullet, var(--panel-accent, var(--pink)));
+  }
+
+  /* --------------------------------------------------------
+     3. Visual Production Gallery (Dark Band)
+     -------------------------------------------------------- */
+  .gallery-section {
+    position: relative;
+    z-index: 20;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 7rem 10vw;
+    border-top: 1px solid rgba(244, 247, 255, 0.14);
+  }
+
+  .gallery-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .gallery-sub {
+    max-width: 420px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: rgba(244, 247, 255, 0.7);
+    margin: 0;
+    text-align: left;
+  }
+
+  .gallery-grid {
+    columns: 3 300px;
+    column-gap: 1.5rem;
+  }
+
+  .gallery-card {
+    margin: 0 0 1.5rem;
+    position: relative;
+    break-inside: avoid;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gallery-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1.25rem 1.1rem;
+    background: linear-gradient(to top, rgba(0, 0, 62, 0.88), transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .gallery-tag {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--caramel);
+    font-weight: 600;
   }
-  .card-content { padding: 1.5rem; }
-  .card-content h3 { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; margin: 0 0 .5rem; }
-  .card-content p { font-family: var(--font-body); font-size: .8rem; line-height: 1.5; color: var(--muted); margin: 0; }
+
+  .gallery-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--paper);
+  }
+
+  /* --------------------------------------------------------
+     4. Industries & Brandwork
+     -------------------------------------------------------- */
+  .brandwork-section {
+    background: var(--paper);
+    padding: 7rem 10vw;
+  }
+
+  .brandwork-head {
+    margin-bottom: 2.75rem;
+  }
+
+  .brandwork-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 5rem 0;
+  }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .industry-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 1.4rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .industry-item:hover {
+    border-color: var(--pink);
+    transform: translateY(-3px);
+  }
+
+  .industry-num {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue-bell);
+    letter-spacing: 0.08em;
+  }
+
+  .industry-name {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .client-cell {
+    margin: 0;
+    height: 112px;
+    padding: 1.25rem 1.4rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease;
+  }
+
+  .client-cell img {
+    max-width: 100%;
+    max-height: 62px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .client-cell:hover {
+    background: #f9fbff;
+  }
+
+  .client-cell:hover img {
+    transform: scale(1.06);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* --------------------------------------------------------
+     5. CTA
+     -------------------------------------------------------- */
+  .portfolio-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8rem 10vw;
+    text-align: center;
+    border-top: 1px solid rgba(63, 154, 230, 0.15);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    border: 1px solid var(--blue-bell);
+    padding: 1.15rem 2.25rem;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .cta-button:hover {
+    background: rgba(63, 154, 230, 0.15);
+    border-color: var(--paper);
+  }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  /* CTA */
-  .portfolio-cta { background: var(--ink); color: var(--paper); padding: 8rem 10vw; text-align: center; }
-  .portfolio-cta .section-label { color: var(--blue-bell); }
-  .cta-button { display: inline-flex; align-items: center; gap: 1rem; font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--paper); border: 1px solid var(--blue-bell); padding: 1.2rem 2.5rem; margin-top: 3rem; transition: background .3s, border-color .3s; }
-  .cta-button:hover { background: rgba(63,154,230,.15); border-color: var(--paper); }
+  /* --------------------------------------------------------
+     Responsive
+     -------------------------------------------------------- */
+  @media (max-width: 1200px) {
+    .showcase-panel {
+      padding: 5.5rem 4.5vw 3.5rem;
+    }
+    .showcase-panel-inner {
+      gap: 2.5rem;
+    }
+    .showcase-kpis {
+      gap: 0.7rem;
+    }
+    .showcase-kpi-tile {
+      padding: 0.85rem;
+    }
+    .gallery-grid {
+      columns: 2 260px;
+    }
+    .industries-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .clients-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
 
-  @media (max-width: 960px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 960px) {
+    .portfolio-header-wrap {
+      padding: 0 6vw 2.25rem;
+    }
+    .showcase-panel {
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      padding: 4.75rem 5vw 2.5rem;
+      box-shadow: 0 -20px 48px rgba(0, 0, 24, 0.48);
+    }
+    .showcase-panel-inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .showcase-media[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, auto));
+      justify-content: center;
+    }
+    .media-slot img {
+      max-height: 250px;
+    }
+    .media-stack .media-slot img {
+      max-height: 120px;
+    }
+    .gallery-section,
+    .brandwork-section {
+      padding: 5rem 6vw;
+    }
+  }
+
   @media (max-width: 760px) {
-    .portfolio-section { padding: 4rem 20px; }
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .portfolio-cta { padding: 5rem 20px; }
+    .portfolio-section {
+      padding: 3.5rem 0 0;
+    }
+    .portfolio-header-wrap {
+      padding: 0 18px 1.75rem;
+    }
+    .filter-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.25rem;
+    }
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 0.55rem 1.05rem;
+      font-size: 0.68rem;
+    }
+    .gallery-section,
+    .brandwork-section {
+      padding: 4rem 18px;
+    }
+    .portfolio-cta {
+      padding: 5rem 18px;
+    }
+    .showcase-panel {
+      min-height: 100svh;
+      padding: 4.5rem 18px 2rem;
+      align-items: center;
+      box-shadow: 0 -16px 38px rgba(0, 0, 24, 0.5);
+    }
+    .showcase-panel-inner {
+      gap: 1.15rem;
+    }
+    .showcase-media {
+      gap: 0.6rem;
+    }
+    .showcase-media[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, auto));
+      justify-content: center;
+    }
+    .showcase-media[data-count="3"] {
+      grid-template-columns: minmax(0, auto) minmax(0, auto);
+      justify-content: center;
+    }
+    .media-stack {
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .media-slot {
+      border-radius: 10px;
+    }
+    .media-slot img {
+      max-height: 195px;
+    }
+    .media-stack .media-slot img {
+      max-height: 92px;
+    }
+    .showcase-meta-row {
+      margin-bottom: 0.55rem;
+    }
+    .showcase-tagline {
+      font-size: 0.66rem;
+      margin-bottom: 0.25rem;
+    }
+    .showcase-info h3 {
+      font-size: clamp(1.35rem, 5.2vw, 1.8rem);
+    }
+    .showcase-rule {
+      margin: 0.85rem 0;
+    }
+    .showcase-kpis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+    .showcase-kpi-tile {
+      padding: 0.6rem 0.55rem;
+      border-radius: 10px;
+      gap: 0.15rem;
+    }
+    .kpi-tag {
+      font-size: 0.54rem;
+    }
+    .kpi-num {
+      font-size: 0.9rem;
+    }
+    .kpi-lbl {
+      font-size: 0.58rem;
+    }
+    .showcase-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      padding-top: 0.85rem;
+    }
+    .showcase-col h4 {
+      font-size: 0.65rem;
+      margin-bottom: 0.45rem;
+    }
+    .showcase-col ul {
+      gap: 0.35rem;
+    }
+    .showcase-col li {
+      font-size: 0.74rem;
+      line-height: 1.42;
+      padding-left: 0.75rem;
+    }
+    .gallery-grid {
+      columns: 2 150px;
+      column-gap: 0.9rem;
+    }
+    .gallery-card {
+      margin-bottom: 0.9rem;
+      border-radius: 12px;
+    }
+    .brandwork-divider {
+      margin: 3.5rem 0;
+    }
+    .industries-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+    .industry-item {
+      padding: 1rem 1.1rem;
+      gap: 0.65rem;
+    }
+    .industry-name {
+      font-size: 0.92rem;
+    }
+    .clients-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .client-cell {
+      height: 88px;
+      padding: 0.85rem;
+    }
+    .client-cell img {
+      max-height: 46px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .media-slot img {
+      max-height: 165px;
+    }
+    .media-stack .media-slot img {
+      max-height: 78px;
+    }
+    .showcase-columns {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .gallery-grid {
+      columns: 1;
+    }
+    .industries-grid {
+      grid-template-columns: 1fr;
+    }
+    .clients-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cta-button {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>

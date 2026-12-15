@@ -1,22 +1,42 @@
 ---
 // CampaignAnalytics.astro — Dynamic Monthly Velocity & Studio Performance Engine for Section 04
 // Showcases Brandelier's verified output and impact in the last one month (30 days)
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 
 // Local WebP visual assets from Brandelier studio productions
 import reelImg1 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.03.19 AM.webp";
 import reelImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.05.28 AM.webp";
-import postImg1 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.04.52 AM.webp";
-import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31 AM.webp";
+import postImg1 from "../assets/images/bts/Behind_The_Frame_cover.webp";
+import postImg2 from "../assets/images/hero/team.webp";
+
+const [optReel1, optReel2, optPost1, optPost2] = await Promise.all([
+  getImage({ src: reelImg1, width: 800, format: "webp" }),
+  getImage({ src: reelImg2, width: 800, format: "webp" }),
+  getImage({ src: postImg1, width: 800, format: "webp" }),
+  getImage({ src: postImg2, width: 800, format: "webp" }),
+]);
+
+const mediaUrlMap: Record<string, string> = {
+  "/assets/images/hero/WhatsApp Image 2026-10-11 at 3.03.19 AM.webp":
+    optReel1.src,
+  "/assets/images/hero/WhatsApp Image 2026-10-11 at 3.05.28 AM.webp":
+    optReel2.src,
+  "../assets/images/bts/Behind_The_Frame_cover.webp": optPost1.src,
+  "/assets/images/hero/team.webp": optPost2.src,
+};
 ---
 
-<section class="stats-dashboard-section" id="work" aria-label="Brandelier Studio Performance — Last 30 Days">
+<section
+  class="stats-dashboard-section"
+  id="work"
+  aria-label="Brandelier Studio Performance — Last 30 Days"
+  data-media-map={JSON.stringify(mediaUrlMap)}
+>
   <!-- Atmospheric Ambient Glows -->
   <div class="ambient-glow glow-pink" aria-hidden="true"></div>
   <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
 
   <div class="dashboard-container">
-    
     <!-- Header -->
     <header class="dashboard-header">
       <div class="header-badge-row">
@@ -35,11 +55,14 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       <div class="header-content-grid">
         <div class="header-titles">
           <h2>
-            One month of impact.<br />
+            One month of impact.
+            <br />
             <em>Everything Brandelier delivered.</em>
           </h2>
           <p class="header-subtitle">
-            A real-time overview of Brandelier's creative output over the past 30 days. Track millions of verified views, viral engagement spikes, and our top-performing video reels and editorial stills.
+            A real-time overview of Brandelier's creative output over the past
+            30 days. Track millions of verified views, viral engagement spikes,
+            and our top-performing video reels and editorial stills.
           </p>
         </div>
 
@@ -90,24 +113,48 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
 
     <!-- KPI STATS CARDS GRID (Views, Interaction, Rate, Content Shipped) -->
     <div class="kpi-cards-grid">
-      
       <!-- Card 1: Total Views in Last Month -->
       <article class="kpi-card" id="kpi-views-card">
         <div class="kpi-top">
           <div class="kpi-icon-wrap icon-cyan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
           </div>
           <span class="growth-badge positive" id="kpi-views-growth">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            >
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
             <span id="kpi-views-growth-txt">+44.8% vs last month</span>
           </span>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Verified Views (Last 30 Days)</span>
           <div class="kpi-number-wrap">
-            <span class="kpi-value" id="kpi-views-val">28.6M</span>
+            <span class="kpi-value" id="kpi-views-val">
+              28.6M
+            </span>
           </div>
-          <p class="kpi-subtext" id="kpi-views-sub">Across all Reels, Shorts, and Brand Films</p>
+          <p class="kpi-subtext" id="kpi-views-sub">
+            Across all Reels, Shorts, and Brand Films
+          </p>
         </div>
         <!-- Sparkline Visualization -->
         <div class="sparkline-container" aria-hidden="true">
@@ -125,19 +172,43 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       <article class="kpi-card" id="kpi-interactions-card">
         <div class="kpi-top">
           <div class="kpi-icon-wrap icon-pink">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
           </div>
           <span class="growth-badge positive" id="kpi-interaction-growth">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            >
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
             <span id="kpi-interaction-growth-txt">+51.2% surge</span>
           </span>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Audience Interactions (Last 30 Days)</span>
           <div class="kpi-number-wrap">
-            <span class="kpi-value" id="kpi-interaction-val">2.84M</span>
+            <span class="kpi-value" id="kpi-interaction-val">
+              2.84M
+            </span>
           </div>
-          <p class="kpi-subtext" id="kpi-interaction-sub">Shares, Saves, Comments & Inquiries</p>
+          <p class="kpi-subtext" id="kpi-interaction-sub">
+            Shares, Saves, Comments & Inquiries
+          </p>
         </div>
         <!-- Sparkline Visualization -->
         <div class="sparkline-container" aria-hidden="true">
@@ -155,20 +226,41 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       <article class="kpi-card" id="kpi-rate-card">
         <div class="kpi-top">
           <div class="kpi-icon-wrap icon-purple">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
           </div>
-          <span class="metric-tier-tag" id="kpi-tier-tag">Top 1% Tier</span>
+          <span class="metric-tier-tag" id="kpi-tier-tag">
+            Top 1% Tier
+          </span>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Avg. Engagement Rate (Last 30 Days)</span>
           <div class="kpi-number-wrap">
-            <span class="kpi-value" id="kpi-rate-val">10.8%</span>
+            <span class="kpi-value" id="kpi-rate-val">
+              10.8%
+            </span>
           </div>
-          <p class="kpi-subtext" id="kpi-rate-sub">vs 1.8% Industry Benchmark</p>
+          <p class="kpi-subtext" id="kpi-rate-sub">
+            vs 1.8% Industry Benchmark
+          </p>
         </div>
         <!-- Progress Meter -->
         <div class="meter-bar-track">
-          <div class="meter-bar-fill" id="kpi-meter-fill" style="width: 88%"></div>
+          <div
+            class="meter-bar-fill"
+            id="kpi-meter-fill"
+            style="width: 88%"
+          ></div>
         </div>
       </article>
 
@@ -176,19 +268,45 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       <article class="kpi-card" id="kpi-audience-card">
         <div class="kpi-top">
           <div class="kpi-icon-wrap icon-yellow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
           </div>
           <span class="growth-badge positive" id="kpi-audience-growth">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            >
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
             <span id="kpi-audience-growth-txt">100% On-Time</span>
           </span>
         </div>
         <div class="kpi-body">
           <span class="kpi-label">Content Pieces Delivered</span>
           <div class="kpi-number-wrap">
-            <span class="kpi-value" id="kpi-audience-val">48 Drops</span>
+            <span class="kpi-value" id="kpi-audience-val">
+              48 Drops
+            </span>
           </div>
-          <p class="kpi-subtext" id="kpi-audience-sub">Produced, Color-Graded & Published</p>
+          <p class="kpi-subtext" id="kpi-audience-sub">
+            Produced, Color-Graded & Published
+          </p>
         </div>
         <!-- Sparkline Visualization -->
         <div class="sparkline-container" aria-hidden="true">
@@ -201,22 +319,21 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
           <div class="sparkline-bar highlight" style="height: 100%"></div>
         </div>
       </article>
-
     </div>
 
     <!-- MAIN MEDIA SHOWCASE: EXPANSIVE 2-COLUMN DUAL SPOTLIGHT -->
     <div class="hall-of-fame-wrapper">
-      
       <div class="column-header-row">
         <h3 class="column-title">
           <span class="title-accent"></span>
           Monthly Studio Hall of Fame
         </h3>
-        <span class="column-meta-tag">Ranked by Social Velocity (Past 30 Days)</span>
+        <span class="column-meta-tag">
+          Ranked by Social Velocity (Past 30 Days)
+        </span>
       </div>
 
       <div class="media-duo-grid">
-        
         <!-- SPOTLIGHT 1: MOST VIEWED REEL OF THE MONTH -->
         <article class="media-feature-card reel-card" id="card-top-reel">
           <div class="card-badge-header">
@@ -224,7 +341,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               <span class="reel-icon">▶</span>
               <span>#1 MOST VIEWED REEL</span>
             </span>
-            <span class="viral-score-tag" id="reel-viral-score">★ 99.8 VIRAL INDEX</span>
+            <span class="viral-score-tag" id="reel-viral-score">
+              ★ 99.8 VIRAL INDEX
+            </span>
           </div>
 
           <!-- Reel Visual Media Frame -->
@@ -234,8 +353,8 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               src={reelImg1}
               alt="Most viewed reel of the month"
               class="media-cover-img"
-              width={700}
-              height={950}
+              width={reelImg1.width}
+              height={reelImg1.height}
               loading="lazy"
             />
             <div class="media-frame-overlay">
@@ -243,17 +362,32 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               <div class="overlay-stats-bar">
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Views</span>
-                  <strong class="overlay-stat-val text-cyan" id="reel-views-count">6.42M</strong>
+                  <strong
+                    class="overlay-stat-val text-cyan"
+                    id="reel-views-count"
+                  >
+                    6.42M
+                  </strong>
                 </div>
                 <div class="overlay-stat-sep"></div>
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Watch Time</span>
-                  <strong class="overlay-stat-val text-pink" id="reel-watch-retention">92.8%</strong>
+                  <strong
+                    class="overlay-stat-val text-pink"
+                    id="reel-watch-retention"
+                  >
+                    92.8%
+                  </strong>
                 </div>
                 <div class="overlay-stat-sep"></div>
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Shares</span>
-                  <strong class="overlay-stat-val text-white" id="reel-shares-count">248.5K</strong>
+                  <strong
+                    class="overlay-stat-val text-white"
+                    id="reel-shares-count"
+                  >
+                    248.5K
+                  </strong>
                 </div>
               </div>
             </div>
@@ -262,15 +396,22 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
           <!-- Reel Info Footer -->
           <div class="media-card-footer">
             <div class="footer-title-row">
-              <h4 id="reel-title-txt">Cinematic Macro Lighting & Foley Extraction</h4>
-              <span class="campaign-handle" id="reel-handle-txt">@brandelier.in</span>
+              <h4 id="reel-title-txt">
+                Cinematic Macro Lighting & Foley Extraction
+              </h4>
+              <span class="campaign-handle" id="reel-handle-txt">
+                @brandelier.in
+              </span>
             </div>
             <p class="footer-desc" id="reel-desc-txt">
-              Shot on anamorphic cinema lenses with custom studio Foley sound design. Generated over 6.4M organic views in under 3 weeks.
+              Shot on anamorphic cinema lenses with custom studio Foley sound
+              design. Generated over 6.4M organic views in under 3 weeks.
             </p>
             <div class="audio-track-row">
               <span class="audio-disc-icon">♫</span>
-              <span class="audio-name" id="reel-audio-txt">Original Audio — Brandelier Soundworks</span>
+              <span class="audio-name" id="reel-audio-txt">
+                Original Audio — Brandelier Soundworks
+              </span>
             </div>
           </div>
         </article>
@@ -282,7 +423,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               <span class="heart-icon">♥</span>
               <span>#1 MOST LIKED POST</span>
             </span>
-            <span class="save-rate-tag" id="post-save-rate">32.6% SAVE RATE</span>
+            <span class="save-rate-tag" id="post-save-rate">
+              32.6% SAVE RATE
+            </span>
           </div>
 
           <!-- Post Visual Media Frame -->
@@ -292,8 +435,8 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               src={postImg1}
               alt="Most liked post of the month"
               class="media-cover-img"
-              width={700}
-              height={950}
+              width={postImg1.width}
+              height={postImg1.height}
               loading="lazy"
             />
             <div class="media-frame-overlay">
@@ -301,17 +444,32 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
               <div class="overlay-stats-bar">
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Likes</span>
-                  <strong class="overlay-stat-val text-pink" id="post-likes-count">418.6K</strong>
+                  <strong
+                    class="overlay-stat-val text-pink"
+                    id="post-likes-count"
+                  >
+                    418.6K
+                  </strong>
                 </div>
                 <div class="overlay-stat-sep"></div>
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Comments</span>
-                  <strong class="overlay-stat-val text-cyan" id="post-comments-count">22.4K</strong>
+                  <strong
+                    class="overlay-stat-val text-cyan"
+                    id="post-comments-count"
+                  >
+                    22.4K
+                  </strong>
                 </div>
                 <div class="overlay-stat-sep"></div>
                 <div class="overlay-stat-item">
                   <span class="overlay-stat-label">Bookmarks</span>
-                  <strong class="overlay-stat-val text-white" id="post-saves-count">118.2K</strong>
+                  <strong
+                    class="overlay-stat-val text-white"
+                    id="post-saves-count"
+                  >
+                    118.2K
+                  </strong>
                 </div>
               </div>
             </div>
@@ -320,11 +478,16 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
           <!-- Post Info Footer -->
           <div class="media-card-footer">
             <div class="footer-title-row">
-              <h4 id="post-title-txt">Behind The Frame: Lighting & Art Direction</h4>
-              <span class="campaign-handle" id="post-handle-txt">@brandelier.in</span>
+              <h4 id="post-title-txt">
+                Behind The Frame: Lighting & Art Direction
+              </h4>
+              <span class="campaign-handle" id="post-handle-txt">
+                @brandelier.in
+              </span>
             </div>
             <p class="footer-desc" id="post-desc-txt">
-              10-slide visual masterclass breaking down studio set architecture, color grading palettes, and high-contrast photography.
+              10-slide visual masterclass breaking down studio set architecture,
+              color grading palettes, and high-contrast photography.
             </p>
             <div class="content-tag-pills" id="post-tags-container">
               <span class="mini-tag">#BrandelierCraft</span>
@@ -334,25 +497,31 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
             </div>
           </div>
         </article>
-
       </div>
-    </div><!-- /.hall-of-fame-wrapper -->
+    </div>
+    <!-- /.hall-of-fame-wrapper -->
 
     <!-- BOTTOM STUDIO CONTROLS & AGENCY CTAS -->
     <div class="studio-bottom-action-bar">
-      
       <!-- Live Status Callout -->
       <div class="live-activity-callout">
         <span class="activity-pulse-dot"></span>
         <div class="activity-text">
           <strong>Brandelier Live Campaign Engine</strong>
-          <span>Real-time organic metrics verified across all active brand productions</span>
+          <span>
+            Real-time organic metrics verified across all active brand
+            productions
+          </span>
         </div>
       </div>
 
       <!-- Simulator Button -->
       <div class="simulator-wrap">
-        <button type="button" class="simulate-surge-btn" id="simulate-surge-btn">
+        <button
+          type="button"
+          class="simulate-surge-btn"
+          id="simulate-surge-btn"
+        >
           <span class="surge-icon">⚡</span>
           <span>Trigger Live Spike</span>
         </button>
@@ -364,14 +533,16 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
           <span>Scale Your Brand's Reach</span>
           <span aria-hidden="true">↗</span>
         </a>
-        <a href="/services/social-media-marketing" class="pipeline-cta-secondary">
+        <a
+          href="/services/social-media-marketing"
+          class="pipeline-cta-secondary"
+        >
           <span>Explore Marketing Systems</span>
         </a>
       </div>
-
     </div>
-
-  </div><!-- /.dashboard-container -->
+  </div>
+  <!-- /.dashboard-container -->
 </section>
 
 <script>
@@ -381,24 +552,65 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
   // DYNAMIC STUDIO PERFORMANCE ENGINE (LAST 30 DAYS)
   // ==============================================================
   document.addEventListener("DOMContentLoaded", initStatsDashboard);
-  if (document.readyState === "complete" || document.readyState === "interactive") {
+  if (
+    document.readyState === "complete" ||
+    document.readyState === "interactive"
+  ) {
     initStatsDashboard();
   }
 
   function initStatsDashboard() {
     const dashboardSection = document.getElementById("work");
-    if (!dashboardSection || dashboardSection.dataset.initialized === "true") return;
+    if (!dashboardSection || dashboardSection.dataset.initialized === "true")
+      return;
     dashboardSection.dataset.initialized = "true";
+
+    let mediaMap: Record<string, string> = {};
+    try {
+      mediaMap = JSON.parse(dashboardSection.dataset.mediaMap || "{}");
+    } catch {
+      mediaMap = {};
+    }
 
     // -------------------------------------------------------------
     // TAB SWITCHING LOGIC WITH ANIMATION
     // -------------------------------------------------------------
-    const tabButtons = document.querySelectorAll<HTMLButtonElement>(".campaign-tab-btn");
+    const tabButtons =
+      document.querySelectorAll<HTMLButtonElement>(".campaign-tab-btn");
+
+    let activeStreamKey = "all";
+    let isSurgeActive = false;
+    let activeToast: HTMLElement | null = null;
+    let toastTimer: number | null = null;
+
+    function clearSurgeState() {
+      isSurgeActive = false;
+      const viewsEl = document.getElementById("kpi-views-val");
+      const interEl = document.getElementById("kpi-interaction-val");
+      const rateEl = document.getElementById("kpi-rate-val");
+      if (viewsEl) viewsEl.style.color = "";
+      if (interEl) interEl.style.color = "";
+      if (rateEl) rateEl.style.color = "";
+      if (surgeBtn) {
+        surgeBtn.classList.remove("firing");
+        surgeBtn.innerHTML = `<span class="surge-icon">⚡</span><span>Trigger Live Spike</span>`;
+      }
+      if (activeToast) {
+        activeToast.remove();
+        activeToast = null;
+      }
+      if (toastTimer) {
+        window.clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+    }
 
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const streamKey = btn.dataset.stream || "all";
-        
+        activeStreamKey = streamKey;
+        clearSurgeState();
+
         tabButtons.forEach((b) => {
           b.classList.toggle("active", b === btn);
           b.setAttribute("aria-selected", b === btn ? "true" : "false");
@@ -429,7 +641,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       if (viewsSubEl) viewsSubEl.textContent = data.views.sub;
 
       const interEl = document.getElementById("kpi-interaction-val");
-      const interGrowthEl = document.getElementById("kpi-interaction-growth-txt");
+      const interGrowthEl = document.getElementById(
+        "kpi-interaction-growth-txt",
+      );
       const interSubEl = document.getElementById("kpi-interaction-sub");
       if (interEl) interEl.textContent = data.interactions.num;
       if (interGrowthEl) interGrowthEl.textContent = data.interactions.growth;
@@ -460,7 +674,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       const reelWatch = document.getElementById("reel-watch-retention");
       const reelShares = document.getElementById("reel-shares-count");
       const reelViral = document.getElementById("reel-viral-score");
-      const reelImg = document.getElementById("reel-media-img") as HTMLImageElement;
+      const reelImg = document.getElementById(
+        "reel-media-img",
+      ) as HTMLImageElement;
 
       if (reelTitle) reelTitle.textContent = data.reel.title;
       if (reelHandle) reelHandle.textContent = data.reel.handle;
@@ -470,7 +686,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       if (reelWatch) reelWatch.textContent = data.reel.watch;
       if (reelShares) reelShares.textContent = data.reel.shares;
       if (reelViral) reelViral.textContent = data.reel.viralScore;
-      if (reelImg && data.reel.imgSrc) reelImg.src = data.reel.imgSrc;
+      if (reelImg && data.reel.imgSrc) {
+        reelImg.src = mediaMap[data.reel.imgSrc] || data.reel.imgSrc;
+      }
 
       // 3. Update Most Liked Post
       const postTitle = document.getElementById("post-title-txt");
@@ -480,7 +698,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       const postComments = document.getElementById("post-comments-count");
       const postSaves = document.getElementById("post-saves-count");
       const postSaveRate = document.getElementById("post-save-rate");
-      const postImg = document.getElementById("post-media-img") as HTMLImageElement;
+      const postImg = document.getElementById(
+        "post-media-img",
+      ) as HTMLImageElement;
       const tagsContainer = document.getElementById("post-tags-container");
 
       if (postTitle) postTitle.textContent = data.post.title;
@@ -490,7 +710,9 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
       if (postComments) postComments.textContent = data.post.comments;
       if (postSaves) postSaves.textContent = data.post.saves;
       if (postSaveRate) postSaveRate.textContent = data.post.saveRate;
-      if (postImg && data.post.imgSrc) postImg.src = data.post.imgSrc;
+      if (postImg && data.post.imgSrc) {
+        postImg.src = mediaMap[data.post.imgSrc] || data.post.imgSrc;
+      }
 
       if (tagsContainer) {
         tagsContainer.innerHTML = data.post.tags
@@ -503,32 +725,71 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     // VIRAL WAVE SIMULATION (User clicks "Trigger Live Spike")
     // -------------------------------------------------------------
     const surgeBtn = document.getElementById("simulate-surge-btn");
+    const surgePresets: Record<
+      string,
+      { views: string; interactions: string; rate: string }
+    > = {
+      all: {
+        views: "30.1M (+1.5M)",
+        interactions: "3.02M (+180K)",
+        rate: "11.6%",
+      },
+      video: {
+        views: "23.9M (+1.5M)",
+        interactions: "2.31M (+160K)",
+        rate: "13.2%",
+      },
+      design: {
+        views: "7.1M (+900K)",
+        interactions: "765K (+75K)",
+        rate: "9.8%",
+      },
+    };
+
     if (surgeBtn) {
       surgeBtn.addEventListener("click", () => {
-        surgeBtn.classList.add("firing");
-        surgeBtn.innerHTML = `<span>⚡ Wave Triggered! +145K Views</span>`;
-
-        // Temporarily boost views counter
-        const viewsEl = document.getElementById("kpi-views-val");
-        if (viewsEl) {
-          const original = viewsEl.textContent || "28.6M";
-          viewsEl.textContent = "30.1M (+1.5M)";
-          viewsEl.style.color = "#00ff88";
-
-          // Floating notification badge
-          const floatNotice = document.createElement("div");
-          floatNotice.className = "floating-viral-toast";
-          floatNotice.innerHTML = `🔥 <strong>Live Studio Surge Active</strong> · 18,420 viewers engaged now!`;
-          document.body.appendChild(floatNotice);
-
-          setTimeout(() => {
-            viewsEl.textContent = original;
-            viewsEl.style.color = "";
-            surgeBtn.classList.remove("firing");
-            surgeBtn.innerHTML = `<span class="surge-icon">⚡</span><span>Trigger Live Spike</span>`;
-            floatNotice.remove();
-          }, 3500);
+        if (isSurgeActive) {
+          clearSurgeState();
+          applyStreamData(activeStreamKey);
+          return;
         }
+
+        isSurgeActive = true;
+        const boost = surgePresets[activeStreamKey] || surgePresets.all;
+
+        surgeBtn.classList.add("firing");
+        surgeBtn.innerHTML = `<span>⚡ Live Spike Active · Reset</span>`;
+
+        const viewsEl = document.getElementById("kpi-views-val");
+        const interEl = document.getElementById("kpi-interaction-val");
+        const rateEl = document.getElementById("kpi-rate-val");
+
+        if (viewsEl) {
+          viewsEl.textContent = boost.views;
+          viewsEl.style.color = "#00ff88";
+        }
+        if (interEl) {
+          interEl.textContent = boost.interactions;
+          interEl.style.color = "#00ff88";
+        }
+        if (rateEl) {
+          rateEl.textContent = boost.rate;
+          rateEl.style.color = "#00ff88";
+        }
+
+        // Floating notification badge (auto-dismisses while spiked stats stay visible)
+        if (activeToast) activeToast.remove();
+        const floatNotice = document.createElement("div");
+        floatNotice.className = "floating-viral-toast";
+        floatNotice.innerHTML = `🔥 <strong>Live Studio Surge Active</strong> · 18,420 viewers engaged now!`;
+        document.body.appendChild(floatNotice);
+        activeToast = floatNotice;
+
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          floatNotice.remove();
+          if (activeToast === floatNotice) activeToast = null;
+        }, 4000);
       });
     }
   }
@@ -558,14 +819,22 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
   .glow-pink {
     width: 650px;
     height: 650px;
-    background: radial-gradient(circle, rgba(221, 46, 184, 0.16) 0%, transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(221, 46, 184, 0.16) 0%,
+      transparent 70%
+    );
     top: 5%;
     right: -10%;
   }
   .glow-cyan {
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(63, 154, 230, 0.15) 0%, transparent 70%);
+    background: radial-gradient(
+      circle,
+      rgba(63, 154, 230, 0.15) 0%,
+      transparent 70%
+    );
     bottom: -10%;
     left: -5%;
   }
@@ -612,8 +881,15 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     animation: pulseDot 2s infinite ease-in-out;
   }
   @keyframes pulseDot {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.35); opacity: 1; }
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 1;
+    }
   }
 
   .live-sync-badge {
@@ -712,7 +988,11 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     transform: translateY(-2px);
   }
   .campaign-tab-btn.active {
-    background: linear-gradient(135deg, rgba(221, 46, 184, 0.22) 0%, rgba(155, 47, 202, 0.28) 100%);
+    background: linear-gradient(
+      135deg,
+      rgba(221, 46, 184, 0.22) 0%,
+      rgba(155, 47, 202, 0.28) 100%
+    );
     border-color: #dd2eb8;
     box-shadow: 0 4px 20px rgba(221, 46, 184, 0.3);
   }
@@ -763,8 +1043,14 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     animation: kpiPulse 0.4s ease-out;
   }
   @keyframes kpiPulse {
-    0% { transform: scale(0.98); opacity: 0.7; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+      transform: scale(0.98);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
   }
 
   .kpi-top {
@@ -1019,7 +1305,12 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
   .media-frame-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 30, 0.95) 0%, rgba(0, 0, 30, 0.25) 60%, transparent 100%);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 30, 0.95) 0%,
+      rgba(0, 0, 30, 0.25) 60%,
+      transparent 100%
+    );
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -1050,9 +1341,15 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     font-size: 1.05rem;
     font-weight: 800;
   }
-  .text-cyan { color: #3f9ae6; }
-  .text-pink { color: #dd2eb8; }
-  .text-white { color: #ffffff; }
+  .text-cyan {
+    color: #3f9ae6;
+  }
+  .text-pink {
+    color: #dd2eb8;
+  }
+  .text-white {
+    color: #ffffff;
+  }
   .overlay-stat-sep {
     width: 1px;
     height: 24px;
@@ -1104,8 +1401,12 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     animation: spinDisc 4s linear infinite;
   }
   @keyframes spinDisc {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .content-tag-pills {
@@ -1255,8 +1556,14 @@ import postImg2 from "../assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31
     animation: toastSlideUp 0.3s ease-out;
   }
   @keyframes toastSlideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* ---------------- RESPONSIVE STYLES ---------------- */

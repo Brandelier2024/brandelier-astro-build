@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  // During local development, handle Content Negotiation for Accept: text/markdown
-  if (import.meta.env.DEV) {
+  // During local development, handle Content Negotiation for Accept: text/markdown on non-prerendered routes
+  if (import.meta.env.DEV && !context.isPrerendered) {
     try {
       const accept = context.request?.headers?.get('accept') || '';
       if (accept.includes('text/markdown') && (context.url.pathname === '/' || context.url.pathname === '')) {

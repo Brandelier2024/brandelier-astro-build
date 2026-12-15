@@ -3,10 +3,11 @@
 import { Image } from 'astro:assets';
 
 import btsCameraSetup from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.03.19 AM.webp';
-import btsOnSet from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.04.52 AM.webp';
+import btsOnSet from '../assets/images/hero/IMG_20261012_143449.jpg.webp';
 import btsDirecting from '../assets/images/hero/WhatsApp Image 2026-10-11 at 3.05.28 AM.webp';
 import btsLighting from '../assets/images/hero/IMG20261012162638.jpg.webp';
 import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
+import beaneryReel from '../assets/images/beanery/beanery.webp';
 ---
 
 <div id="brandelier-bts-env" class="relative bg-[#f4f7ff] text-[#00003E] w-full min-h-screen overflow-clip">
@@ -17,18 +18,18 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
         <!-- ================================ -->
         <!-- HERO SECTION                     -->
         <!-- ================================ -->
-        <section class="hero-section relative min-h-screen flex items-center justify-center pt-20 pb-10 px-6">
+        <section class="hero-section relative min-h-screen flex items-center justify-center py-28 md:py-36 px-6 my-8 md:my-12 overflow-hidden">
             <!-- Floating Parallax Images -->
-            <div class="floating-img absolute w-40 md:w-64 h-56 md:h-80 top-[15%] left-[5%] md:left-[10%] rotate-[-8deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.1" data-parallax="1.5">
+            <div class="floating-img absolute w-40 md:w-64 h-56 md:h-80 top-[14%] left-[4%] md:left-[8%] rotate-[-8deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.08" data-parallax="1.2">
                 <Image src={btsCameraSetup} width={600} height={800} class="w-full h-full object-cover grayscale-[40%] hover:grayscale-0 transition-all duration-500 scale-110" alt="Camera Setup" />
             </div>
-            <div class="floating-img absolute w-32 md:w-56 h-40 md:h-72 top-[20%] right-[-2%] md:right-[5%] rotate-[10deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.05" data-parallax="-1.2">
+            <div class="floating-img absolute w-32 md:w-56 h-40 md:h-72 top-[16%] right-[2%] md:right-[6%] rotate-[10deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.06" data-parallax="-1">
                 <Image src={btsOnSet} width={600} height={800} class="w-full h-full object-cover grayscale-[40%] hover:grayscale-0 transition-all duration-500 scale-110" alt="On Set" />
             </div>
-            <div class="floating-img hide-mobile absolute w-48 h-64 bottom-[15%] left-[12%] rotate-[12deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.15" data-parallax="2">
+            <div class="floating-img hide-mobile absolute w-48 h-64 bottom-[14%] left-[10%] rotate-[12deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.1" data-parallax="1.4">
                 <Image src={btsDirecting} width={600} height={800} class="w-full h-full object-cover grayscale-[40%] hover:grayscale-0 transition-all duration-500 scale-110" alt="Directing" />
             </div>
-            <div class="floating-img hide-mobile absolute w-56 h-56 bottom-[20%] right-[15%] rotate-[-15deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.08" data-parallax="-1.8">
+            <div class="floating-img hide-mobile absolute w-56 h-56 bottom-[16%] right-[12%] rotate-[-12deg] rounded-xl overflow-hidden shadow-2xl z-10" data-speed="0.07" data-parallax="-1.2">
                 <Image src={btsLighting} width={600} height={600} class="w-full h-full object-cover grayscale-[40%] hover:grayscale-0 transition-all duration-500 scale-110" alt="Lighting Setup" />
             </div>
 
@@ -124,10 +125,10 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
         <!-- ================================ -->
         <!-- BEANERY CAFÉ SHOWCASE SECTION    -->
         <!-- ================================ -->
-        <section class="beanery-trigger-section relative min-h-screen flex items-center justify-center py-24 px-6 z-20 bg-[#f4f7ff] overflow-hidden">
+        <!-- <section class="beanery-trigger-section relative min-h-screen flex items-center justify-center py-24 px-6 z-20 bg-[#f4f7ff] overflow-hidden">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <!-- Text Content -->
+              
                 <div class="text-left beanery-text">
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#3F9AE6]/10 border border-[#3F9AE6]/30 mb-6">
                         <span class="text-xs font-bold tracking-[0.2em] uppercase text-[#9B2FCA]">Case Study Spotlight</span>
@@ -142,7 +143,7 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
                         Our behind-the-scenes process brings you closer to the work that happens before the final reel or post — the concepts, camera setups, styling, retakes, and creative decisions that turn everyday café moments into content people want to stop and look at.
                     </p>
                     
-                    <!-- Trigger Button -->
+                  
                     <button class="open-gallery-btn group relative inline-flex items-center justify-center px-8 py-4 bg-[#DD2EB8] text-white font-bold uppercase tracking-widest rounded-full overflow-hidden transition-all hover:shadow-[0_0_30px_rgba(221,46,184,0.4)]" type="button">
                         <span class="relative z-10 flex items-center gap-3">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
@@ -152,13 +153,13 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
                     </button>
                 </div>
 
-                <!-- Floating Phone Mockup -->
+             
                 <div class="relative mx-auto flex justify-center beanery-phone cursor-pointer open-gallery-btn w-full max-w-[300px]">
                     <div class="bts-phone-mockup relative w-full aspect-[9/19] bg-black border-[8px] border-[#1a1a1a] rounded-[2.5rem] overflow-hidden transform rotate-[-6deg] transition-all duration-700 hover:rotate-0 hover:scale-105 group flex items-center justify-center">
                         
-                        <Image src={btsOnSet} width={540} height={960} class="w-full h-full object-contain bg-black opacity-90 group-hover:scale-110 transition-transform duration-700" alt="Beanery Coffee Reel" />
+                        <Image src={beaneryReel} width={540} height={1140} class="absolute inset-0 !w-full !h-full object-cover opacity-95 group-hover:scale-110 transition-transform duration-700" alt="Beanery Coffee Reel" />
                         
-                        <!-- Overlay -->
+                     
                         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-end p-6 pointer-events-none">
                             <div class="flex items-center gap-2 mb-2">
                                 <div class="w-8 h-8 rounded-full bg-[#DD2EB8] flex items-center justify-center">
@@ -167,8 +168,7 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
                                 <span class="text-white font-bold text-sm drop-shadow-md">@beanerycafe</span>
                             </div>
                             <p class="text-white text-xs font-light drop-shadow-md">The perfect pour. #BTS #CoffeeCulture</p>
-                            
-                            <!-- Play Icon Overlay -->
+                           
                             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-[#DD2EB8] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-xl">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                             </div>
@@ -176,7 +176,7 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
     </div>
 </div>
 
@@ -261,56 +261,51 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
     );
 
     // ========================================
-    // 2. FLOATING IMAGES — Parallax + Idle
+    // 2. FLOATING IMAGES — Subtle Bounded Parallax
     // ========================================
     const floaters = gsap.utils.toArray('.floating-img') as HTMLElement[];
     const heroSection = document.querySelector('.hero-section') as HTMLElement;
 
     floaters.forEach(img => {
-        const speed = parseFloat(img.dataset.speed || '0.1') || 0.1;
+        const speed = parseFloat(img.dataset.speed || '0.08') || 0.08;
+        const travel = Math.round(speed * 450); // Bounded ~25px–45px vertical travel
 
-        // Idle float
-        gsap.to(img, {
-            y: "-=15",
-            rotation: "+=2",
-            duration: 3 + Math.random() * 2,
-            yoyo: true,
-            repeat: -1,
-            ease: "sine.inOut"
-        });
-
-        // Scroll parallax
-        gsap.to(img, {
-            y: () => -window.innerHeight * speed * 3,
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".hero-section",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
+        // Subtle bounded scroll parallax (no conflicting idle y tween)
+        gsap.fromTo(
+            img,
+            { y: travel },
+            {
+                y: -travel,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".hero-section",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
             }
-        });
+        );
     });
 
-    // Mouse-reactive parallax on hero images (desktop only)
+    // Subtle horizontal mouse-reactive parallax on hero images (desktop only)
+    // Only animates x so it never conflicts with scroll parallax on y
     if (heroSection && window.matchMedia("(pointer: fine)").matches) {
         heroSection.addEventListener('mousemove', (e) => {
             const x = (e.clientX / window.innerWidth - 0.5) * 2;
-            const y = (e.clientY / window.innerHeight - 0.5) * 2;
             floaters.forEach(img => {
                 const factor = parseFloat(img.getAttribute('data-parallax') || '1') || 1;
                 gsap.to(img, {
-                    x: x * 40 * factor,
-                    y: y * 40 * factor,
-                    duration: 1,
-                    ease: "power2.out"
+                    x: x * 18 * factor,
+                    duration: 0.9,
+                    ease: "power2.out",
+                    overwrite: "auto"
                 });
             });
         });
 
         heroSection.addEventListener('mouseleave', () => {
             floaters.forEach(img => {
-                gsap.to(img, { x: 0, y: 0, duration: 1.5, ease: "elastic.out(1, 0.3)" });
+                gsap.to(img, { x: 0, duration: 1.2, ease: "power3.out", overwrite: "auto" });
             });
         });
     }
@@ -374,8 +369,8 @@ import btsFilmingHero from '../assets/images/hero/IMG20261012162800.jpg.webp';
     const beaneryTl = gsap.timeline({
         scrollTrigger: {
             trigger: ".beanery-trigger-section",
-            start: "top 70%",
-            toggleActions: "play none none reverse"
+            start: "top 80%",
+            once: true
         }
     });
 

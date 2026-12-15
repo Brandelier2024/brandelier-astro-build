@@ -64,7 +64,7 @@ export const STREAM_DATA: Record<StreamKey, StreamItem> = {
       watch: "92.8%",
       shares: "248.5K",
       viralScore: "★ 99.8 VIRAL INDEX",
-      imgSrc: "/assets/images/hero/WhatsApp Image 2026-10-11 at 3.03.19 AM.webp"
+      imgSrc: "../assets/images/bts/Behind_The_Frame_cover.webp"
     },
     post: {
       title: "Behind The Frame: Lighting & Art Direction",
@@ -75,7 +75,7 @@ export const STREAM_DATA: Record<StreamKey, StreamItem> = {
       saves: "118.2K",
       saveRate: "32.6% SAVE RATE",
       tags: ["#BrandelierCraft", "#VisualIdentity", "#ArtDirection", "#ProductionDesign"],
-      imgSrc: "/assets/images/hero/WhatsApp Image 2026-10-11 at 3.04.52 AM.webp"
+      imgSrc: "../assets/images/bts/Behind_The_Frame_cover.webp"
     }
   },
   video: {
@@ -103,7 +103,7 @@ export const STREAM_DATA: Record<StreamKey, StreamItem> = {
       saves: "104.5K",
       saveRate: "29.8% SAVE RATE",
       tags: ["#CameraRig", "#Cinematography", "#FilmmakingGear", "#BehindTheScenes"],
-      imgSrc: "/assets/images/hero/WhatsApp Image 2026-10-11 at 3.07.31 AM.webp"
+      imgSrc: "/assets/images/hero/team.webp"
     }
   },
   design: {

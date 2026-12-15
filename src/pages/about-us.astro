@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
+import rushikesh from "../assets/images/team/Rushikesh-Patil.webp";
 ---
 
 <Layout
@@ -33,7 +34,9 @@ import PageHero from "../components/PageHero.astro";
         <div class="intro-content-col">
           <p class="section-label">01 — Who We Are</p>
           <h2 class="intro-title">
-            Built on passion,<br /><em>driven by results.</em>
+            Built on passion,
+            <br />
+            <em>driven by results.</em>
           </h2>
           <p class="intro-description">
             Welcome to Brandelier — where creativity brews stronger than our
@@ -54,20 +57,22 @@ import PageHero from "../components/PageHero.astro";
     <section class="founders-section">
       <div class="founders-heading">
         <p class="section-label">02 — Leadership</p>
-        <h2>Our <em>Founder</em></h2>
+        <h2>
+          Our <em>Founder</em>
+        </h2>
         <p class="founders-sub">
           The creative visionary and strategic architect behind Brandelier.
         </p>
       </div>
 
       <div class="founders-grid">
-       
-
         <!-- Founder Rushikesh Patil -->
         <article class="founder-card">
           <div class="founder-image-box">
             <img
-              src="https://cms.brandelier.in/wp-content/uploads/2025/06/3D4A4683-scaled-e1750241829667-733x1024.webp"
+              src={rushikesh.src}
+              width={rushikesh.width}
+              height={rushikesh.height}
               alt="Rushikesh Patil - Founder - Brandelier"
               loading="lazy"
               onerror="this.onerror=null;this.src='/fallback-placeholder.webp'"
@@ -108,8 +113,7 @@ import PageHero from "../components/PageHero.astro";
                   stroke-linejoin="round"
                 >
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
-                  ></path>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
                 <span>Instagram</span>
@@ -130,9 +134,7 @@ import PageHero from "../components/PageHero.astro";
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                  ></path>
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect x="2" y="9" width="4" height="12"></rect>
                   <circle cx="4" cy="4" r="2"></circle>
                 </svg>
@@ -155,7 +157,8 @@ import PageHero from "../components/PageHero.astro";
             d="M 600 0 V 160"
             stroke="#dd2eb8"
             stroke-width="4"
-            fill="none"></path>
+            fill="none"
+          ></path>
         </svg>
       </div>
 
@@ -170,7 +173,8 @@ import PageHero from "../components/PageHero.astro";
             d="M 50 0 C 50 60, 50 140, 50 600"
             stroke="#dd2eb8"
             stroke-width="8"
-            fill="none"></path>
+            fill="none"
+          ></path>
         </svg>
       </div>
     </section>
@@ -192,10 +196,14 @@ import PageHero from "../components/PageHero.astro";
   <!-- CTA Section (Consistent with Whole Site) -->
   <section class="about-cta">
     <p class="section-label">Ready to grow?</p>
-    <h2>Let's build something<br /><em>extraordinary.</em></h2>
-    <a href="/contact-us" class="cta-button"
-      >Get in Touch <span aria-hidden="true">↗</span></a
-    >
+    <h2>
+      Let's build something
+      <br />
+      <em>extraordinary.</em>
+    </h2>
+    <a href="/contact-us" class="cta-button">
+      Get in Touch <span aria-hidden="true">↗</span>
+    </a>
   </section>
 </Layout>
 
