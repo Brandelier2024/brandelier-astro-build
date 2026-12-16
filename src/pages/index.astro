@@ -6,7 +6,7 @@ import BeaneryModal from "../components/BeaneryModal.astro";
 import CampaignAnalytics from "../components/CampaignAnalytics.astro";
 import BrandReveal from "../components/BrandReveal.astro";
 import { getPosts } from "../lib/wp";
-import onSetImage from "../assets/images/hero/IMG20261012162800.jpg.webp";
+// import onSetImage from "../assets/images/hero/IMG20261012162800.jpg.webp";
 
 const services = [
   [
@@ -102,28 +102,31 @@ const featuredBlogs = allWpPosts.slice(0, 3);
   <!-- Marquee Section -->
   <div class="marquee-section">
     <div class="marquee-track">
-      {
-        [...marqueeItems, ...marqueeItems, ...marqueeItems].map((item) => (
-          <span class="marquee-item">
-            {item} <span class="marquee-dot">✦</span>
-          </span>
-        ))
-      }
+      {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item) => (
+        <span class="marquee-item">
+          {item} <span class="marquee-dot">✦</span>
+        </span>
+      ))}
     </div>
   </div>
 
   <section class="statement-section" id="about">
     <div class="section-label">01 — The brandelier way</div>
     <div class="statement-grid">
-      <h2>Make noise.<br /><span>Mean more.</span></h2>
+      <h2>
+        Make noise.
+        <br />
+        <span>Mean more.</span>
+      </h2>
       <div>
         <p class="large-copy">
           We help ambitious businesses grow with innovation and impact. With 6+
           years of experience and a team of 20+ professionals, we make brands
           impossible to ignore.
-        </p><a class="text-link dark-link" href="/contact-us"
-          >Let's make something matter <span aria-hidden="true">↗</span></a
-        >
+        </p>
+        <a class="text-link dark-link" href="/contact-us">
+          Let's make something matter <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -131,57 +134,66 @@ const featuredBlogs = allWpPosts.slice(0, 3);
   <!-- Stats Section -->
   <section class="stats-section">
     <div class="stats-grid">
-      {
-        stats.map((stat) => (
-          <div class="stat-item">
-            <span class="stat-number">{stat.number}</span>
-            <span class="stat-label">{stat.label}</span>
-          </div>
-        ))
-      }
+      {stats.map((stat) => (
+        <div class="stat-item">
+          <span class="stat-number">{stat.number}</span>
+          <span class="stat-label">{stat.label}</span>
+        </div>
+      ))}
     </div>
   </section>
 
   <section class="services-section" id="services">
     <div class="section-heading">
-      <div class="section-label">02 — What we do best</div><h2>
-        Strategy with<br /><em>style.</em>
+      <div class="section-label">02 — What we do best</div>
+      <h2>
+        Strategy with
+        <br />
+        <em>style.</em>
       </h2>
     </div>
     <div class="service-list">
-      {
-        services.map(([number, title, description, href]) => (
-          <a href={href} class="service-row">
-            <span class="service-number">{number}</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <span class="service-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        ))
-      }
+      {services.map(([number, title, description, href]) => (
+        <a href={href} class="service-row">
+          <span class="service-number">{number}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <span class="service-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      ))}
     </div>
   </section>
 
   <section class="proof-section">
     <div class="proof-image">
-      <Image
-        src={onSetImage}
+      <img
+        src="https://cms.brandelier.in/wp-content/uploads/2025/06/DSC09234-scaled.webp"
         alt="Brandelier team working on set"
-        width={900}
-        height={1200}
         loading="lazy"
-      /><span>02 / On set</span>
+        onerror="this.onerror=null;this.src='/fallback-placeholder.webp'"
+      />
+      <span>02 / On set</span>
     </div>
     <div class="proof-copy">
-      <p class="section-label">03 — Behind the brand</p><h2>
-        Ideas are<br /><em>better lived.</em>
-      </h2><p>
+      <p class="section-label">03 — Behind the brand</p>
+      <h2>
+        Ideas are
+        <br />
+        <em>better lived.</em>
+      </h2>
+      <p>
         From the first messy thought to the final polished frame, we bring
         strategy, craft, and a little bit of magic to every brief.
-      </p><div class="proof-stats">
-        <strong>20+</strong><span>curious minds<br />making things happen</span>
+      </p>
+      <div class="proof-stats">
+        <strong>20+</strong>
+        <span>
+          curious minds
+          <br />
+          making things happen
+        </span>
       </div>
     </div>
   </section>
@@ -192,21 +204,23 @@ const featuredBlogs = allWpPosts.slice(0, 3);
 
   <section class="approach-section">
     <div class="section-heading">
-      <div class="section-label">05 — Our approach</div><h2>
-        Good work,<br /><em>on purpose.</em>
+      <div class="section-label">05 — Our approach</div>
+      <h2>
+        Good work,
+        <br />
+        <em>on purpose.</em>
       </h2>
-    </div><div class="approach-grid">
-      {
-        approach.map(([number, title, description]) => (
-          <article>
-            <>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </>
-          </article>
-        ))
-      }
+    </div>
+    <div class="approach-grid">
+      {approach.map(([number, title, description]) => (
+        <article>
+          <>
+            <span>{number}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -215,7 +229,11 @@ const featuredBlogs = allWpPosts.slice(0, 3);
     <div class="careers-teaser-grid">
       <div>
         <p class="section-label">06 — Join the collective</p>
-        <h2>Make work that<br /><em>cannot be ignored.</em></h2>
+        <h2>
+          Make work that
+          <br />
+          <em>cannot be ignored.</em>
+        </h2>
       </div>
       <div>
         <p class="large-copy">
@@ -223,9 +241,9 @@ const featuredBlogs = allWpPosts.slice(0, 3);
           designers, and growth strategists to join our studio in Pune.
         </p>
         <div class="careers-teaser-actions">
-          <a href="/careers" class="text-link"
-            >Explore open positions <span aria-hidden="true">↗</span></a
-          >
+          <a href="/careers" class="text-link">
+            Explore open positions <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -236,48 +254,54 @@ const featuredBlogs = allWpPosts.slice(0, 3);
     <div class="section-heading">
       <div>
         <p class="section-label">07 — Fresh perspectives</p>
-        <h2>Latest from<br /><em>the studio.</em></h2>
+        <h2>
+          Latest from
+          <br />
+          <em>the studio.</em>
+        </h2>
       </div>
-      <a href="/blog" class="text-link view-all-link"
-        >All articles <span aria-hidden="true">↗</span></a
-      >
+      <a href="/blog" class="text-link view-all-link">
+        All articles <span aria-hidden="true">↗</span>
+      </a>
     </div>
     <div class="home-blog-grid">
-      {
-        featuredBlogs.map((post) => (
-          <a href={post.href} class="home-blog-card">
-            <div class="home-blog-image">
-              <img
-                src={post.image || '/fallback-placeholder.webp'}
-                alt={post.title}
-                width="600"
-                height="400"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='/fallback-placeholder.webp'"
-              />
-              <span class="home-blog-cat">{post.category}</span>
-            </div>
-            <div class="home-blog-content">
-              <span class="home-blog-date">{post.date}</span>
-              <h3>{post.title}</h3>
-              <span class="home-blog-read">Read Article ↗</span>
-            </div>
-          </a>
-        ))
-      }
+      {featuredBlogs.map((post) => (
+        <a href={post.href} class="home-blog-card">
+          <div class="home-blog-image">
+            <img
+              src={post.image || "/fallback-placeholder.webp"}
+              alt={post.title}
+              width="600"
+              height="400"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='/fallback-placeholder.webp'"
+            />
+            <span class="home-blog-cat">{post.category}</span>
+          </div>
+          <div class="home-blog-content">
+            <span class="home-blog-date">{post.date}</span>
+            <h3>{post.title}</h3>
+            <span class="home-blog-read">Read Article ↗</span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
   <!-- CTA / Contact Section -->
   <section class="contact-section" id="contact">
-    <p class="section-label">08 — Make a move</p><h2>
-      Have a brand<br /><em>worth talking about?</em>
-    </h2><a class="contact-email" href="mailto:Info@brandelier.in"
-      >Info@brandelier.in <span aria-hidden="true">↗</span></a
-    ><div class="contact-meta">
-      <a href="tel:+917058670837">+91 70586 70837</a><span
-        >Pune, Maharashtra</span
-      >
+    <p class="section-label">08 — Make a move</p>
+    <h2>
+      Have a brand
+      <br />
+      <em>worth talking about?</em>
+    </h2>
+    <a class="contact-email" href="mailto:Info@brandelier.in">
+      Info@brandelier.in <span aria-hidden="true">↗</span>
+    </a>
+    <div class="contact-meta">
+      <a href="tel:+917058670837">+91 70586 70837</a>
+      <span>Pune, Maharashtra</span>
     </div>
   </section>
 
@@ -375,14 +399,15 @@ const featuredBlogs = allWpPosts.slice(0, 3);
     transform: rotate(3deg) translate(2vw, 2vw);
   }
   .hero-visual img,
-  .proof-image img,
   .case-image img {
     height: 100%;
     object-fit: cover;
     width: 100%;
   }
   .proof-image img {
-    object-position: center 10%;
+    display: block;
+    height: auto;
+    width: 100%;
   }
   .hero-visual img {
     filter: saturate(0.85);
@@ -648,12 +673,15 @@ const featuredBlogs = allWpPosts.slice(0, 3);
 
   /* =================== PROOF =================== */
   .proof-section {
+    align-items: center;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 720px;
+    gap: 5vw;
+    grid-template-columns: 1.1fr 1fr;
+    padding: 5rem 6vw;
   }
   .proof-image {
-    min-height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
     position: relative;
   }
   .proof-image span,
@@ -665,7 +693,7 @@ const featuredBlogs = allWpPosts.slice(0, 3);
   }
   .proof-copy {
     align-self: center;
-    padding: 8vw;
+    padding: 2vw 0;
   }
   .proof-copy h2 {
     font-size: clamp(3.5rem, 6vw, 6.5rem);
@@ -957,12 +985,14 @@ const featuredBlogs = allWpPosts.slice(0, 3);
     .service-row p {
       display: none;
     }
-    .proof-image,
     .case-image {
       min-height: 420px;
     }
+    .proof-section {
+      padding: 4rem 20px;
+    }
     .proof-copy {
-      padding: 5rem 20px;
+      padding: 2.5rem 0 0;
     }
     .approach-grid {
       grid-template-columns: 1fr 1fr;
