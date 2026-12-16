@@ -2,6 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getPosts } from '../../lib/wp';
+import planningImg from '../../assets/images/services/planning.webp';
+import websiteImg from '../../assets/images/services/website.webp';
+import seoImg from '../../assets/images/services/seo.webp';
+import shootImg from '../../assets/images/services/shoot.webp';
+import podcastImg from '../../assets/images/services/podcast.webp';
+import brandImg from '../../assets/images/services/brand.webp';
 
 const servicesData = [
   {
@@ -10,7 +16,7 @@ const servicesData = [
     title: 'Social Media Marketing',
     href: '/services/social-media-marketing',
     category: 'Audience & Engagement',
-    image: '/fallback-placeholder.webp',
+    image: planningImg,
     tagline: 'Turn digital attention into passionate brand advocacy and paying customers.',
     description: 'Build your brand voice, grow your audience, and drive real engagement across platforms. We manage your social presence with strategic content, community management, and targeted campaigns.',
     features: ['Platform Strategy', 'Content Calendars', 'Community Management', 'Paid Social Campaigns'],
@@ -24,7 +30,7 @@ const servicesData = [
     title: 'Website Design & Development',
     href: '/services/web-development',
     category: 'Architecture & UI/UX',
-    image: '/fallback-placeholder.webp',
+    image: websiteImg,
     tagline: 'High-speed, conversion-engineered digital flagships crafted to scale.',
     description: 'We build more than websites — we craft seamless digital journeys. Our web development services help brands convert, connect, and grow with beautiful, high-performance sites.',
     features: ['Custom Websites', 'E-commerce Solutions', 'High-Converting Landing Pages', 'Bespoke UI/UX Design'],
@@ -38,7 +44,7 @@ const servicesData = [
     title: 'SEO Optimization',
     href: '/services/seo-optimization',
     category: 'Organic Dominance',
-    image: '/fallback-placeholder.webp',
+    image: seoImg,
     tagline: 'Claim dominant organic search real estate right where your high-intent buyers search.',
     description: 'Dominate search rankings with data-driven SEO strategies. We optimize your digital presence to drive organic traffic, increase visibility, and generate quality leads.',
     features: ['On-page & Off-page SEO', 'Technical Audits', 'Authority Link Building', 'Local Pune & Pan-India SEO'],
@@ -52,7 +58,7 @@ const servicesData = [
     title: 'Videography & Photography',
     href: '/services/videography-photography',
     category: 'Visual Storytelling',
-    image: '/fallback-placeholder.webp',
+    image: shootImg,
     tagline: 'Cinematic visual production that halts the scroll and etches your brand into memory.',
     description: 'Visual storytelling that captures your brand essence. From product shoots to cinematic brand films, we produce content that makes audiences stop, watch, and remember.',
     features: ['Cinematic Brand Films', 'Studio Product Photography', 'Viral High-Energy Reels', 'Corporate & Event Coverage'],
@@ -66,7 +72,7 @@ const servicesData = [
     title: 'Content Marketing',
     href: '/services/content-marketing',
     category: 'Thought Leadership',
-    image: '/fallback-placeholder.webp',
+    image: podcastImg,
     tagline: 'Strategic content engines that educate, convert, and nurture lifelong customer relationships.',
     description: 'Stories, systems, and useful content that keep your brand in motion. We create and distribute compelling content that educates, entertains, and converts your audience.',
     features: ['SEO Editorial & Blog Writing', 'Conversion Copywriting', 'Automated Email Systems', 'Omnichannel Content Strategy'],
@@ -80,7 +86,7 @@ const servicesData = [
     title: 'Branding & Design',
     href: '/services/brand-design',
     category: 'Brand Systems & Design',
-    image: '/fallback-placeholder.webp',
+    image: brandImg,
     tagline: 'Timeless visual identity systems that position you as the undeniable market leader.',
     description: 'Create a powerful visual identity that resonates with your audience. From logos to complete brand guidelines, we design identities that stand the test of time.',
     features: ['Iconic Logo Design', 'Comprehensive Brand Guidelines', 'Premium Packaging Design', 'Complete Visual Design Systems'],
@@ -291,7 +297,9 @@ const latestBlogs = allWpPosts.slice(0, 3);
               <!-- Service Image Placeholder -->
               <div class="service-card-image-box">
                 <img 
-                  src={service.image} 
+                  src={service.image.src} 
+                  width={service.image.width}
+                  height={service.image.height}
                   alt={service.title} 
                   class="service-img-placeholder"
                   loading="lazy"
@@ -906,7 +914,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
 
   .services-listing {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
   }
 
