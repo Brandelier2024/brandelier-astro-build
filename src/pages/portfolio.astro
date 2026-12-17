@@ -1,31 +1,32 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import PageHero from '../components/PageHero.astro';
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import PageHero from "../components/PageHero.astro";
 
 // Real extracted portfolio & shoot assets
-import imgRadisson from '../assets/images/portfolio/radisson-culinary.webp';
-import imgCulinaryPour from '../assets/images/portfolio/culinary-pour.webp';
-import imgCulinaryBrunch from '../assets/images/portfolio/culinary-brunch.webp';
-import imgPiatto from '../assets/images/portfolio/piatto-cafe.webp';
-import imgCafeBurger from '../assets/images/portfolio/cafe-burger.webp';
-import imgCafeDessert from '../assets/images/portfolio/cafe-dessert.webp';
-import imgJackDaniels from '../assets/images/portfolio/event-jack-daniels.webp';
-import imgLiquidIv from '../assets/images/portfolio/event-liquid-iv.webp';
-import imgPodcast from '../assets/images/portfolio/podcast-studio.webp';
-import imgAcoustic from '../assets/images/portfolio/live-acoustic.webp';
-import imgHritik from '../assets/images/portfolio/hritik-nahar.webp';
-import imgHritikReels from '../assets/images/portfolio/hritik-reels.webp';
-import imgValencia from '../assets/images/portfolio/valencia-packaging.webp';
-import imgValenciaSoap from '../assets/images/portfolio/valencia-soap.webp';
-import imgValenciaDieline from '../assets/images/portfolio/valencia-dieline.webp';
-import imgMeridian from '../assets/images/portfolio/meridian-reels.webp';
-import imgMeridian2 from '../assets/images/portfolio/meridian-reels-2.webp';
+import imgRadisson from "../assets/images/portfolio/radisson-culinary.webp";
+import imgCulinaryPour from "../assets/images/portfolio/culinary-pour.webp";
+import imgCulinaryBrunch from "../assets/images/portfolio/culinary-brunch.webp";
+import imgPiatto1 from "../assets/images/portfolio/piatto-1.webp";
+import imgPiatto2 from "../assets/images/portfolio/piatto-2.webp";
+import imgBrewyard from "../assets/images/portfolio/brewyard.webp";
+import imgCafeDessert from "../assets/images/portfolio/cafe-dessert.webp";
+import imgJackDaniels from "../assets/images/portfolio/event-jack-daniels.webp";
+import imgLiquidIv from "../assets/images/portfolio/event-liquid-iv.webp";
+import imgPodcast from "../assets/images/portfolio/podcast-studio.webp";
+import imgAcoustic from "../assets/images/portfolio/live-acoustic.webp";
+import imgHritik from "../assets/images/portfolio/hritik-nahar.webp";
+import imgHritikReels from "../assets/images/portfolio/hritik-reels.webp";
+import imgValencia from "../assets/images/portfolio/valencia-packaging.webp";
+import imgValenciaSoap from "../assets/images/portfolio/valencia-soap.webp";
+import imgValenciaDieline from "../assets/images/portfolio/valencia-dieline.webp";
+import imgMeridian from "../assets/images/portfolio/meridian-reels.webp";
+import imgMeridian2 from "../assets/images/portfolio/meridian-reels-2.webp";
 
 // Existing verified studio/BTS assets
-import imgStrategy from '../assets/images/portfolio/lead-gen.png';
-import imgWebDev from '../assets/images/portfolio/SEO_Social_Growth_transparent.webp';
+import imgStrategy from "../assets/images/portfolio/lead-gen.png";
+import imgWebDev from "../assets/images/portfolio/SEO_Social_Growth_transparent.webp";
 
 interface CaseStudyColors {
   bg: string;
@@ -52,436 +53,485 @@ interface CaseStudy {
 
 const caseStudies: CaseStudy[] = [
   {
-    client: 'Meridian Ice Cream',
-    tagline: 'Content Game',
-    category: 'Content & Reels',
+    client: "Meridian Ice Cream",
+    tagline: "Content Game",
+    category: "Content & Reels",
     colors: {
-      bg: '#E00B2E',
-      text: '#FFFFFF',
-      muted: 'rgba(255, 255, 255, 0.88)',
-      accent: '#FDE4E8',
-      heading: '#FDE4E8',
-      tag: '#FFBC7D',
-      bullet: '#FFBC7D',
-      border: 'rgba(253, 228, 232, 0.3)',
-      tileBg: 'rgba(255, 255, 255, 0.1)',
+      bg: "#E00B2E",
+      text: "#FFFFFF",
+      muted: "rgba(255, 255, 255, 0.88)",
+      accent: "#FDE4E8",
+      heading: "#FDE4E8",
+      tag: "#FFBC7D",
+      bullet: "#FFBC7D",
+      border: "rgba(253, 228, 232, 0.3)",
+      tileBg: "rgba(255, 255, 255, 0.1)",
     },
     images: [
-      { src: imgMeridian, alt: 'Meridian Ice Cream Instagram reels grid' },
-      { src: imgMeridian2, alt: 'Meridian Ice Cream viral campaign reels' },
+      { src: imgMeridian, alt: "Meridian Ice Cream Instagram reels grid" },
+      { src: imgMeridian2, alt: "Meridian Ice Cream viral campaign reels" },
     ],
     metrics: [
-      { value: '1.64M+', label: 'Organic Views (10 Nov – 9 Dec)', tag: '+54.3% · 100% Organic' },
-      { value: '11,236', label: 'Total Followers', tag: '+2.1% vs 9 Nov' },
-      { value: '+233', label: 'Organic Net Followers', tag: '10 Nov – 9 Dec' },
+      {
+        value: "1.64M+",
+        label: "Organic Views (10 Nov – 9 Dec)",
+        tag: "+54.3% · 100% Organic",
+      },
+      { value: "11,236", label: "Total Followers", tag: "+2.1% vs 9 Nov" },
+      { value: "+233", label: "Organic Net Followers", tag: "10 Nov – 9 Dec" },
     ],
     services: [
-      'Increased brand visibility through reels by 80%',
-      'Implemented and strategized meme-based content',
-      'Created videos featuring brand faces to enhance relatability',
-      'Produced vibrant, poppy videos paired with trending audio',
+      "Increased brand visibility through reels by 80%",
+      "Implemented and strategized meme-based content",
+      "Created videos featuring brand faces to enhance relatability",
+      "Produced vibrant, poppy videos paired with trending audio",
     ],
     results: [
-      '1,642,813 views between 10 Nov and 9 Dec (+54.3% growth) — 100% organic reach',
-      'Grew total community to 11,236 followers (+233 net new organically)',
-      'Average of 1.1 Lakh organic views per video for IP content',
+      "1,642,813 views between 10 Nov and 9 Dec (+54.3% growth) — 100% organic reach",
+      "Grew total community to 11,236 followers (+233 net new organically)",
+      "Average of 1.1 Lakh organic views per video for IP content",
     ],
   },
   {
-    client: 'Valencia Skincare',
-    tagline: 'Packaging & Brand Identity',
-    category: 'Packaging & Brand',
+    client: "Valencia Skincare",
+    tagline: "Packaging & Brand Identity",
+    category: "Packaging & Brand",
     colors: {
-      bg: '#0b2420',
-      text: '#f4f7ff',
-      muted: 'rgba(244, 247, 255, 0.8)',
-      accent: '#6ee7b7',
-      heading: '#6ee7b7',
-      tag: '#ebad74',
-      bullet: '#6ee7b7',
+      bg: "#0b2420",
+      text: "#f4f7ff",
+      muted: "rgba(244, 247, 255, 0.8)",
+      accent: "#6ee7b7",
+      heading: "#6ee7b7",
+      tag: "#ebad74",
+      bullet: "#6ee7b7",
     },
     images: [
       // { src: imgValencia, alt: 'Valencia Skincare Cool Breeze Body Butter packaging' },
-      { src: imgValenciaSoap, alt: 'Valencia Skincare handmade soap kraft packaging' },
-      { src: imgValenciaDieline, alt: 'Valencia Skincare packaging dieline structure' },
+      {
+        src: imgValenciaSoap,
+        alt: "Valencia Skincare handmade soap kraft packaging",
+      },
+      {
+        src: imgValenciaDieline,
+        alt: "Valencia Skincare packaging dieline structure",
+      },
     ],
     metrics: [
-      { value: 'End-to-End', label: 'Product Packaging', tag: 'Print-Ready' },
-      { value: 'Brand Book', label: 'Visual Guidelines', tag: 'Identity System' },
-      { value: 'D2C', label: 'Homegrown Positioning', tag: 'Bodycare' },
+      { value: "End-to-End", label: "Product Packaging", tag: "Print-Ready" },
+      {
+        value: "Brand Book",
+        label: "Visual Guidelines",
+        tag: "Identity System",
+      },
+      { value: "D2C", label: "Homegrown Positioning", tag: "Bodycare" },
     ],
     services: [
-      'Designed bespoke product packaging and print dielines',
-      'Established brand positioning as a homegrown bodycare label',
-      'Drafted visual design concepts and comprehensive brand guidelines',
-      'Built a cohesive social media visual theme',
+      "Designed bespoke product packaging and print dielines",
+      "Established brand positioning as a homegrown bodycare label",
+      "Drafted visual design concepts and comprehensive brand guidelines",
+      "Built a cohesive social media visual theme",
     ],
     results: [
-      'Distinctive, shelf-ready identity in the D2C bodycare market',
-      'Unified packaging and digital presence across every touchpoint',
-      'Clear design system built for future SKU launches',
+      "Distinctive, shelf-ready identity in the D2C bodycare market",
+      "Unified packaging and digital presence across every touchpoint",
+      "Clear design system built for future SKU launches",
     ],
   },
   {
-    client: 'The Brewyard',
-    tagline: 'Organic Brand Launch',
-    category: 'Content & Reels',
+    client: "The Brewyard",
+    tagline: "Organic Brand Launch",
+    category: "Content & Reels",
     colors: {
-      bg: '#fff5ed',
-      text: '#2d1d12',
-      muted: '#574a41',
-      accent: '#2d1d12',
-      heading: '#2d1d12',
-      tag: '#81776f',
-      bullet: '#2d1d12',
-      border: '#eadccd',
-      tileBg: 'rgba(255, 255, 255, 0.75)',
+      bg: "#fff5ed",
+      text: "#2d1d12",
+      muted: "#574a41",
+      accent: "#2d1d12",
+      heading: "#2d1d12",
+      tag: "#81776f",
+      bullet: "#2d1d12",
+      border: "#eadccd",
+      tileBg: "rgba(255, 255, 255, 0.75)",
     },
     images: [
-      { src: imgCafeBurger, alt: 'The Brewyard gourmet food photography' },
-      { src: imgCafeDessert, alt: 'The Brewyard artisanal dessert styling' },
+      { src: imgBrewyard, alt: "The Brewyard gourmet food photography" },
+      // { src: imgCafeDessert, alt: "The Brewyard artisanal dessert styling" },
     ],
     metrics: [
-      { value: '129.7K', label: 'Views (10 Nov – 9 Dec)', tag: '+26.5% vs 9 Nov' },
-      { value: '1,337', label: 'Total Followers', tag: '+3.0% vs 9 Nov' },
-      { value: '+40', label: 'Net Followers', tag: '10 Nov – 9 Dec' },
+      {
+        value: "129.7K",
+        label: "Views (10 Nov – 9 Dec)",
+        tag: "+26.5% vs 9 Nov",
+      },
+      { value: "1,337", label: "Total Followers", tag: "+3.0% vs 9 Nov" },
+      { value: "+40", label: "Net Followers", tag: "10 Nov – 9 Dec" },
     ],
     services: [
-      'Launched a brand-new hospitality identity from scratch',
-      'Created organic hype through reels, stories, and launch teasers',
-      'Directed food and ambience shoots tailored for local discovery',
+      "Launched a brand-new hospitality identity from scratch",
+      "Created organic hype through reels, stories, and launch teasers",
+      "Directed food and ambience shoots tailored for local discovery",
     ],
     results: [
-      '129,748 views in 30 days (10 Nov – 9 Dec, +26.5% growth)',
-      'Grew community to 1,337 followers (+40 net new in 30 days)',
-      'Strong early footfall awareness and sustained local engagement',
+      "129,748 views in 30 days (10 Nov – 9 Dec, +26.5% growth)",
+      "Grew community to 1,337 followers (+40 net new in 30 days)",
+      "Strong early footfall awareness and sustained local engagement",
     ],
   },
   {
-    client: 'Piatto Café',
-    tagline: 'Café & Menu Photography',
-    category: 'Photography & Production',
+    client: "Piatto Café",
+    tagline: "Café & Menu Photography",
+    category: "Photography & Production",
     colors: {
-      bg: '#14100c',
-      text: '#f2eadf',
-      muted: 'rgba(242, 234, 223, 0.78)',
-      accent: '#c57d4c',
-      heading: '#d0ab8c',
-      tag: '#c57d4c',
-      bullet: '#c57d4c',
-      border: 'rgba(208, 171, 140, 0.24)',
-      tileBg: 'rgba(197, 125, 76, 0.08)',
+      bg: "#14100c",
+      text: "#f2eadf",
+      muted: "rgba(242, 234, 223, 0.78)",
+      accent: "#c57d4c",
+      heading: "#d0ab8c",
+      tag: "#c57d4c",
+      bullet: "#c57d4c",
+      border: "rgba(208, 171, 140, 0.24)",
+      tileBg: "rgba(197, 125, 76, 0.08)",
     },
     images: [
-      { src: imgPiatto, alt: 'Piatto Café poached egg avocado toast shoot' },
-      { src: imgCulinaryBrunch, alt: 'Piatto Café signature brunch plate photography' },
+      { src: imgPiatto1, alt: "Piatto Café signature food photography" },
+      { src: imgPiatto2, alt: "Piatto Café menu and editorial photography" },
     ],
     metrics: [
-      { value: 'Menu', label: 'Visual Overhaul', tag: 'F&B Shoot' },
-      { value: 'Social', label: 'Feed & Reels Assets', tag: 'Editorial' },
-      { value: 'Hospitality', label: 'Brand Styling', tag: 'Pune' },
+      { value: "Menu", label: "Visual Overhaul", tag: "F&B Shoot" },
+      { value: "Social", label: "Feed & Reels Assets", tag: "Editorial" },
+      { value: "Hospitality", label: "Brand Styling", tag: "Pune" },
     ],
     services: [
-      'Styled signature brunch dishes and plated café specials',
-      'Captured natural-light and moody table-top photography',
-      'Delivered ready-to-publish visual assets for social and listings',
+      "Styled signature brunch dishes and plated café specials",
+      "Captured natural-light and moody table-top photography",
+      "Delivered ready-to-publish visual assets for social and listings",
     ],
     results: [
-      'Cohesive, appetizing visual identity across Instagram and menus',
-      'Higher visual engagement on signature dish features',
-      'Consistent photography standard for seasonal menu drops',
+      "Cohesive, appetizing visual identity across Instagram and menus",
+      "Higher visual engagement on signature dish features",
+      "Consistent photography standard for seasonal menu drops",
     ],
   },
   {
-    client: 'Radisson Blu Hotel & Spa, Nashik',
-    tagline: 'Culinary Photography',
-    category: 'Photography & Production',
+    client: "Radisson Blu Hotel & Spa, Nashik",
+    tagline: "Culinary Photography",
+    category: "Photography & Production",
     colors: {
-      bg: '#1D2D4F',
-      text: '#F5F2EB',
-      muted: 'rgba(234, 229, 216, 0.82)',
-      accent: '#D3CBB5',
-      heading: '#D3CBB5',
-      tag: '#D3CBB5',
-      bullet: '#D3CBB5',
-      border: 'rgba(211, 203, 181, 0.24)',
-      tileBg: 'rgba(234, 229, 216, 0.08)',
+      bg: "#1D2D4F",
+      text: "#F5F2EB",
+      muted: "rgba(234, 229, 216, 0.82)",
+      accent: "#D3CBB5",
+      heading: "#D3CBB5",
+      tag: "#D3CBB5",
+      bullet: "#D3CBB5",
+      border: "rgba(211, 203, 181, 0.24)",
+      tileBg: "rgba(234, 229, 216, 0.08)",
     },
     images: [
-      { src: imgRadisson, alt: 'Radisson Blu Nashik fine-dining culinary spread' },
-      { src: imgCulinaryPour, alt: 'Radisson Blu Nashik artisanal food styling shot' },
+      {
+        src: imgRadisson,
+        alt: "Radisson Blu Nashik fine-dining culinary spread",
+      },
+      {
+        src: imgCulinaryPour,
+        alt: "Radisson Blu Nashik artisanal food styling shot",
+      },
     ],
     metrics: [
-      { value: '5-Star', label: 'Hospitality Shoot', tag: 'Nashik' },
-      { value: 'Editorial', label: 'Art Direction', tag: 'Food Styling' },
-      { value: 'Multi-Use', label: 'Menu & Ad Assets', tag: 'High-Res' },
+      { value: "5-Star", label: "Hospitality Shoot", tag: "Nashik" },
+      { value: "Editorial", label: "Art Direction", tag: "Food Styling" },
+      { value: "Multi-Use", label: "Menu & Ad Assets", tag: "High-Res" },
     ],
     services: [
-      'On-location editorial food styling and moody lighting setup',
-      'High-resolution culinary photography for menus and campaigns',
-      'Visual direction tailored to luxury hospitality dining',
+      "On-location editorial food styling and moody lighting setup",
+      "High-resolution culinary photography for menus and campaigns",
+      "Visual direction tailored to luxury hospitality dining",
     ],
     results: [
-      'Scroll-stopping hero imagery built for hospitality ads and menus',
-      'Elevated dining perception across digital and print channels',
-      'Reusable signature dish visual library',
+      "Scroll-stopping hero imagery built for hospitality ads and menus",
+      "Elevated dining perception across digital and print channels",
+      "Reusable signature dish visual library",
     ],
   },
   {
-    client: 'Hritik Nahar',
-    tagline: 'Influencer Growth Story',
-    category: 'Social Media Growth',
+    client: "Hritik Nahar",
+    tagline: "Influencer Growth Story",
+    category: "Social Media Growth",
     colors: {
-      bg: '#1A0F24',
-      text: '#FFFFFF',
-      muted: 'rgba(255, 255, 255, 0.82)',
-      accent: '#E1306C',
-      heading: '#F77737',
-      tag: '#FCAF45',
-      bullet: '#E1306C',
-      border: 'rgba(225, 48, 108, 0.28)',
-      tileBg: 'rgba(225, 48, 108, 0.08)',
+      bg: "#1A0F24",
+      text: "#FFFFFF",
+      muted: "rgba(255, 255, 255, 0.82)",
+      accent: "#E1306C",
+      heading: "#F77737",
+      tag: "#FCAF45",
+      bullet: "#E1306C",
+      border: "rgba(225, 48, 108, 0.28)",
+      tileBg: "rgba(225, 48, 108, 0.08)",
     },
     images: [
-      { src: imgHritikReels, alt: 'Hritik Nahar viral finance reels grid' },
-      { src: imgHritik, alt: 'Hritik Nahar verified Instagram profile at 113K followers' },
+      { src: imgHritikReels, alt: "Hritik Nahar viral finance reels grid" },
+      {
+        src: imgHritik,
+        alt: "Hritik Nahar verified Instagram profile at 113K followers",
+      },
     ],
     metrics: [
-      { value: '12K → 113K+', label: 'Instagram Followers', tag: '9.4x Growth' },
-      { value: '6 Months', label: 'Scale Timeframe', tag: 'Organic Momentum' },
-      { value: '500+', label: 'Community Members', tag: 'Owned Channel' },
+      {
+        value: "12K → 113K+",
+        label: "Instagram Followers",
+        tag: "9.4x Growth",
+      },
+      { value: "6 Months", label: "Scale Timeframe", tag: "Organic Momentum" },
+      { value: "500+", label: "Community Members", tag: "Owned Channel" },
     ],
     services: [
-      'Full-stack social media marketing and content strategy',
-      'Focused scripts on trending trading and finance topics',
-      'Shot engaging indoor and outdoor short-form videos',
+      "Full-stack social media marketing and content strategy",
+      "Focused scripts on trending trading and finance topics",
+      "Shot engaging indoor and outdoor short-form videos",
     ],
     results: [
-      'Scaled Instagram from 12K to 113K+ followers in 6 months',
-      'Launched an engaged Instagram broadcast community (500+ users)',
-      'Consistent 24K–242K+ views on topical market reels',
+      "Scaled Instagram from 12K to 113K+ followers in 6 months",
+      "Launched an engaged Instagram broadcast community (500+ users)",
+      "Consistent 24K–242K+ views on topical market reels",
     ],
   },
   {
-    client: 'Performance & Lead Generation',
-    tagline: 'Paid Media & ROAS Engine',
-    category: 'Performance & SEO',
+    client: "Performance & Lead Generation",
+    tagline: "Paid Media & ROAS Engine",
+    category: "Performance & SEO",
     colors: {
-      bg: '#E05B0F',
-      text: '#FFFFFF',
-      muted: 'rgba(255, 255, 255, 0.9)',
-      accent: '#FFE4CC',
-      heading: '#FFE4CC',
-      tag: '#FFF1E0',
-      bullet: '#FFFFFF',
-      border: 'rgba(255, 255, 255, 0.28)',
-      tileBg: 'rgba(0, 0, 0, 0.14)',
+      bg: "#E05B0F",
+      text: "#FFFFFF",
+      muted: "rgba(255, 255, 255, 0.9)",
+      accent: "#FFE4CC",
+      heading: "#FFE4CC",
+      tag: "#FFF1E0",
+      bullet: "#FFFFFF",
+      border: "rgba(255, 255, 255, 0.28)",
+      tileBg: "rgba(0, 0, 0, 0.14)",
     },
     images: [
-      { src: imgStrategy, alt: 'Brandelier performance marketing strategy team' },
+      {
+        src: imgStrategy,
+        alt: "Brandelier performance marketing strategy team",
+      },
     ],
     metrics: [
-      { value: '18X', label: 'Peak ROAS', tag: '₹75L+ 6-Mo Rev' },
-      { value: '13.56%', label: 'Google Ads CTR', tag: '5.72K Clicks' },
-      { value: '2M+', label: 'Campaign Views', tag: '10K+ Followers' },
+      { value: "18X", label: "Peak ROAS", tag: "₹75L+ 6-Mo Rev" },
+      { value: "13.56%", label: "Google Ads CTR", tag: "5.72K Clicks" },
+      { value: "2M+", label: "Campaign Views", tag: "10K+ Followers" },
     ],
     services: [
-      'Performance-driven creatives paired with structured Meta & Google Ads',
-      'Intent-based audience segmentation and retargeting funnels',
-      'Continuous CPL, CTR, and ROAS optimization across campaigns',
+      "Performance-driven creatives paired with structured Meta & Google Ads",
+      "Intent-based audience segmentation and retargeting funnels",
+      "Continuous CPL, CTR, and ROAS optimization across campaigns",
     ],
     results: [
-      '₹20L+ single-month and ₹75L+ 6-month cumulative campaign revenue',
-      'Delivered up to 18X Return on Ad Spend (ROAS)',
-      '2M+ brand awareness views and 10,000+ community followers',
+      "₹20L+ single-month and ₹75L+ 6-month cumulative campaign revenue",
+      "Delivered up to 18X Return on Ad Spend (ROAS)",
+      "2M+ brand awareness views and 10,000+ community followers",
     ],
   },
   {
-    client: 'Organic Search & Technical SEO',
-    tagline: 'Compounding Search Growth',
-    category: 'Performance & SEO',
+    client: "Organic Search & Technical SEO",
+    tagline: "Compounding Search Growth",
+    category: "Performance & SEO",
     colors: {
-      bg: '#00003E',
-      text: '#f4f7ff',
-      muted: 'rgba(244, 247, 255, 0.8)',
-      accent: '#dd2eb8',
-      heading: '#3f9ae6',
-      tag: '#ebad74',
-      bullet: '#dd2eb8',
+      bg: "#00003E",
+      text: "#f4f7ff",
+      muted: "rgba(244, 247, 255, 0.8)",
+      accent: "#dd2eb8",
+      heading: "#3f9ae6",
+      tag: "#ebad74",
+      bullet: "#dd2eb8",
     },
     images: [
-      { src: imgWebDev, alt: 'Brandelier technical SEO and analytics workflow' },
+      {
+        src: imgWebDev,
+        alt: "Brandelier technical SEO and analytics workflow",
+      },
     ],
     metrics: [
-      { value: '25K → 45K', label: 'Organic Users', tag: 'GA4 Growth' },
-      { value: '43K', label: 'New Users', tag: 'Search + Referral' },
-      { value: 'Full-Stack', label: 'Tech + Content', tag: 'Multi-Channel' },
+      { value: "25K → 45K", label: "Organic Users", tag: "GA4 Growth" },
+      { value: "43K", label: "New Users", tag: "Search + Referral" },
+      { value: "Full-Stack", label: "Tech + Content", tag: "Multi-Channel" },
     ],
     services: [
-      'Resolved technical SEO issues and optimized page metadata',
-      'Built high-quality follow backlinks on industry-relevant domains',
-      'Scaled blogs, case studies, YouTube videos, and LinkedIn newsletters',
+      "Resolved technical SEO issues and optimized page metadata",
+      "Built high-quality follow backlinks on industry-relevant domains",
+      "Scaled blogs, case studies, YouTube videos, and LinkedIn newsletters",
     ],
     results: [
-      'Nearly doubled organic website users from 25K to 45K',
-      'Sustained new-user acquisition across search and content channels',
-      'Stronger keyword rankings and higher non-paid discovery',
+      "Nearly doubled organic website users from 25K to 45K",
+      "Sustained new-user acquisition across search and content channels",
+      "Stronger keyword rankings and higher non-paid discovery",
     ],
   },
 ];
 
-
 const categories = [
-  'All',
-  'Content & Reels',
-  'Social Media Growth',
-  'Packaging & Brand',
-  'Photography & Production',
-  'Performance & SEO',
+  "All",
+  "Content & Reels",
+  "Social Media Growth",
+  "Packaging & Brand",
+  "Photography & Production",
+  "Performance & SEO",
 ];
 
 const galleryItems = [
   {
     image: imgRadisson,
-    title: 'Radisson Blu Hotel & Spa',
-    tag: 'Culinary Photography',
+    title: "Radisson Blu Hotel & Spa",
+    tag: "Culinary Photography",
     wide: true,
   },
   {
     image: imgCulinaryPour,
-    title: 'Artisanal Food Styling',
-    tag: 'Editorial Shoot',
+    title: "Artisanal Food Styling",
+    tag: "Editorial Shoot",
     wide: false,
   },
   {
-    image: imgPiatto,
-    title: 'Piatto Café',
-    tag: 'Menu & Social Shoot',
+    image: imgPiatto1,
+    title: "Piatto Café",
+    tag: "Menu & Social Shoot",
     wide: false,
   },
   {
     image: imgJackDaniels,
     title: "Jack Daniel's Activation",
-    tag: 'Event Coverage',
+    tag: "Event Coverage",
     wide: false,
   },
   {
     image: imgPodcast,
-    title: 'Creator & Founder Podcasts',
-    tag: 'Studio Production',
+    title: "Creator & Founder Podcasts",
+    tag: "Studio Production",
     wide: false,
   },
   {
-    image: imgCafeBurger,
-    title: 'Gourmet Café Campaign',
-    tag: 'Food Photography',
-    wide: false,
+    image: imgBrewyard,
+    title: "Gourmet Café Campaign",
+    tag: "Food Photography",
+    wide: true,
   },
   {
     image: imgLiquidIv,
-    title: 'Liquid I.V. Bar Experience',
-    tag: 'Live Activation',
+    title: "Liquid I.V. Bar Experience",
+    tag: "Live Activation",
     wide: false,
   },
   {
     image: imgCulinaryBrunch,
-    title: 'Hospitality Brunch Series',
-    tag: 'Commercial Shoot',
+    title: "Hospitality Brunch Series",
+    tag: "Commercial Shoot",
     wide: false,
   },
   {
     image: imgAcoustic,
-    title: 'Live Acoustic Sessions',
-    tag: 'Brand Film',
+    title: "Live Acoustic Sessions",
+    tag: "Brand Film",
     wide: false,
   },
 ];
 
 const industries = [
-  'Hospitality',
-  'Corporate',
-  'Education',
-  'Clothing',
-  'Fintech',
-  'Cosmetics',
-  'Influencer',
-  'Manufacturing',
+  "Hospitality",
+  "Corporate",
+  "Education",
+  "Clothing",
+  "Fintech",
+  "Cosmetics",
+  "Influencer",
+  "Manufacturing",
 ];
 
 const clientLogoModules = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/images/portfolio/clients/*.webp',
-  { eager: true }
+  "../assets/images/portfolio/clients/*.webp",
+  { eager: true },
 );
 
 const brandworkClientEntries: [string, string][] = [
-  ['radisson-blu', 'Radisson Blu Hotel & Spa Nashik'],
-  ['allen-solly', 'Allen Solly'],
-  ['meridian-ice-cream', 'Meridian Ice Cream'],
-  ['kaka-halwai', 'Kaka Halwai'],
-  ['piatto-cafe', 'Piatto Café'],
-  ['beanery-cafe', 'Beanery Café & Eatery'],
-  ['aissms', 'AISSMS Pune'],
-  ['chillerz', 'Chillerz'],
-  ['the-brewyard', 'The Brewyard'],
-  ['barjockey', 'Barjockey'],
-  ['barjockey-institute', 'Barjockey Bartending Institute'],
-  ['project-biryani', 'Project Biryani'],
-  ['kebab-e-ishq', 'Kebab-e-Ishq'],
-  ['qubehr', 'QubeHR'],
-  ['boondocks', 'Boondocks'],
-  ['9h-car-care', '9H Car Care'],
-  ['coco-palms-resort', 'Coco Palms Resort'],
-  ['quickqarz', 'QuickQarz'],
-  ['av-legal', 'AV Legal Associates'],
-  ['purnabramha', 'Purnabramha'],
-  ['applycup', 'ApplyCup'],
-  ['orrion-cars', 'Orrion Cars'],
-  ['hotel-vasudev', 'Hotel Vasudev'],
-  ['charlies-deck', "Charlie's Deck"],
-  ['the-nook', 'The Nook All Day Dining'],
-  ['gic', 'GIC'],
-  ['ks-kitchen', 'K&S Kitchen'],
-  ['shri-shahu-mandir', 'Shri Shahu Mandir Mahavidyalaya'],
-  ['abmsp-pune', 'Akhil Bharatiya Maratha Shikshan Parishad, Pune'],
-  ['apcoer-pune', 'APCOE&R Pune'],
-  ['apcoa-pune', 'APCOA Pune'],
-  ['yclc', 'YCLC'],
-  ['abmsp-engineering', 'Shri Namdevrao Suryawanshi ITI, Pune'],
-  ['rajarshi-shahu-bank', 'Rajarshi Shahu Sahakari Bank Ltd, Pune'],
-  ['face-and-tone', 'Tact & Tone'],
-  ['bar-baraati', 'Bar Baraati'],
-  ['honeycomb', 'Honeycomb'],
-  ['darbar', 'Darbar'],
-  ['sspl', 'SSPL'],
-  ['mio', 'Mio'],
-  ['lilly-cafe', 'Lilly Cafe Shop'],
-  ['astrogenie', 'Astrogenie'],
-  ['shri-sai-holidays', 'Shri Sai Holidays'],
-  ['rio-kitchen', 'Rio Kitchen & Bar'],
+  ["radisson-blu", "Radisson Blu Hotel & Spa Nashik"],
+  ["allen-solly", "Allen Solly"],
+  ["meridian-ice-cream", "Meridian Ice Cream"],
+  ["kaka-halwai", "Kaka Halwai"],
+  ["piatto-cafe", "Piatto Café"],
+  ["beanery-cafe", "Beanery Café & Eatery"],
+  ["aissms", "AISSMS Pune"],
+  ["chillerz", "Chillerz"],
+  ["the-brewyard", "The Brewyard"],
+  ["barjockey", "Barjockey"],
+  ["barjockey-institute", "Barjockey Bartending Institute"],
+  ["project-biryani", "Project Biryani"],
+  ["kebab-e-ishq", "Kebab-e-Ishq"],
+  ["qubehr", "QubeHR"],
+  ["boondocks", "Boondocks"],
+  ["9h-car-care", "9H Car Care"],
+  ["coco-palms-resort", "Coco Palms Resort"],
+  ["quickqarz", "QuickQarz"],
+  ["av-legal", "AV Legal Associates"],
+  ["purnabramha", "Purnabramha"],
+  ["applycup", "ApplyCup"],
+  ["orrion-cars", "Orrion Cars"],
+  ["hotel-vasudev", "Hotel Vasudev"],
+  ["charlies-deck", "Charlie's Deck"],
+  ["the-nook", "The Nook All Day Dining"],
+  ["gic", "GIC"],
+  ["ks-kitchen", "K&S Kitchen"],
+  ["shri-shahu-mandir", "Shri Shahu Mandir Mahavidyalaya"],
+  ["abmsp-pune", "Akhil Bharatiya Maratha Shikshan Parishad, Pune"],
+  ["apcoer-pune", "APCOE&R Pune"],
+  ["apcoa-pune", "APCOA Pune"],
+  ["yclc", "YCLC"],
+  ["abmsp-engineering", "Shri Namdevrao Suryawanshi ITI, Pune"],
+  ["rajarshi-shahu-bank", "Rajarshi Shahu Sahakari Bank Ltd, Pune"],
+  ["face-and-tone", "Tact & Tone"],
+  ["bar-baraati", "Bar Baraati"],
+  ["honeycomb", "Honeycomb"],
+  ["darbar", "Darbar"],
+  ["sspl", "SSPL"],
+  ["mio", "Mio"],
+  ["lilly-cafe", "Lilly Cafe Shop"],
+  ["astrogenie", "Astrogenie"],
+  ["shri-sai-holidays", "Shri Sai Holidays"],
+  ["rio-kitchen", "Rio Kitchen & Bar"],
 ];
 
 const brandworkClients = brandworkClientEntries
   .map(([slug, name]) => {
-    const mod = clientLogoModules[`../assets/images/portfolio/clients/${slug}.webp`];
+    const mod =
+      clientLogoModules[`../assets/images/portfolio/clients/${slug}.webp`];
     return mod ? { name, logo: mod.default } : null;
   })
-  .filter((item): item is { name: string; logo: ImageMetadata } => item !== null);
+  .filter(
+    (item): item is { name: string; logo: ImageMetadata } => item !== null,
+  );
 
 const portfolioSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      '@type': 'CollectionPage',
-      name: 'Portfolio – Creative Work & Case Studies | Brandelier Pune',
-      url: 'https://brandelier.in/portfolio',
+      "@type": "CollectionPage",
+      name: "Portfolio – Creative Work & Case Studies | Brandelier Pune",
+      url: "https://brandelier.in/portfolio",
       description:
-        'Explore Brandelier Media Works case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing in Pune.',
+        "Explore Brandelier Media Works case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing in Pune.",
     },
     {
-      '@type': 'BreadcrumbList',
+      "@type": "BreadcrumbList",
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://brandelier.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Portfolio', item: 'https://brandelier.in/portfolio' },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://brandelier.in/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Portfolio",
+          item: "https://brandelier.in/portfolio",
+        },
       ],
     },
   ],
@@ -492,13 +542,15 @@ const portfolioSchema = {
   title="Portfolio – Case Studies & Creative Work in Pune | Brandelier"
   description="Explore Brandelier Media Works' portfolio — real case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(portfolioSchema)} />
-
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(portfolioSchema)}
+  />
   <PageHero
     title="Work that"
     highlight="speaks."
     description="Real campaigns, commercial shoots, packaging systems, and measurable growth delivered for ambitious brands across Pune and beyond."
-    breadcrumb={[{ label: 'Portfolio', href: '/portfolio' }]}
+    breadcrumb={[{ label: "Portfolio", href: "/portfolio" }]}
   />
 
   <!-- 01: Case Studies -->
@@ -507,17 +559,23 @@ const portfolioSchema = {
       <div class="section-intro">
         <div>
           <p class="section-label">01 — Selected Case Studies</p>
-          <h2>Results you can <em>measure.</em></h2>
+          <h2>
+            Results you can <em>measure.</em>
+          </h2>
         </div>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filter case studies by category">
+      <div
+        class="filter-bar"
+        role="tablist"
+        aria-label="Filter case studies by category"
+      >
         {categories.map((cat, i) => (
           <button
             type="button"
-            class:list={['filter-btn', { active: i === 0 }]}
+            class:list={["filter-btn", { active: i === 0 }]}
             data-filter={cat}
-            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-pressed={i === 0 ? "true" : "false"}
           >
             {cat}
           </button>
@@ -543,7 +601,7 @@ const portfolioSchema = {
             study.colors.tileBg && `--panel-tile-bg: ${study.colors.tileBg}`,
           ]
             .filter(Boolean)
-            .join('; ')}
+            .join("; ")}
         >
           <div class="showcase-panel-inner">
             <!-- Left: Adaptive 1–3 Image Collage (preserves every image's natural shape) -->
@@ -556,7 +614,7 @@ const portfolioSchema = {
                       alt={study.images[0].alt}
                       width={study.images[0].src.width}
                       height={study.images[0].src.height}
-                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      loading={idx < 2 ? "eager" : "lazy"}
                     />
                   </figure>
                   <div class="media-stack">
@@ -567,7 +625,7 @@ const portfolioSchema = {
                           alt={img.alt}
                           width={img.src.width}
                           height={img.src.height}
-                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          loading={idx < 2 ? "eager" : "lazy"}
                         />
                       </figure>
                     ))}
@@ -581,7 +639,7 @@ const portfolioSchema = {
                       alt={img.alt}
                       width={img.src.width}
                       height={img.src.height}
-                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      loading={idx < 2 ? "eager" : "lazy"}
                     />
                   </figure>
                 ))
@@ -592,7 +650,8 @@ const portfolioSchema = {
             <div class="showcase-info">
               <div class="showcase-meta-row">
                 <span class="showcase-index">
-                  {String(idx + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}
+                  {String(idx + 1).padStart(2, "0")} /{" "}
+                  {String(caseStudies.length).padStart(2, "0")}
                 </span>
                 <span class="showcase-cat">{study.category}</span>
               </div>
@@ -643,10 +702,15 @@ const portfolioSchema = {
     <div class="gallery-header">
       <div>
         <p class="section-label dark-label">02 — Visual Production</p>
-        <h2 class="dark-heading">Shoots, films &amp;<br /><em>craft in frame.</em></h2>
+        <h2 class="dark-heading">
+          Shoots, films &amp;
+          <br />
+          <em>craft in frame.</em>
+        </h2>
       </div>
       <p class="gallery-sub">
-        From 5-star culinary photography to live brand activations and studio podcasts — every frame is built to stop the scroll.
+        From 5-star culinary photography to live brand activations and studio
+        podcasts — every frame is built to stop the scroll.
       </p>
     </div>
 
@@ -674,13 +738,17 @@ const portfolioSchema = {
     <div class="brandwork-block">
       <div class="brandwork-head">
         <p class="section-label">03 — Industries We Serve</p>
-        <h2>Built for brands<br /><em>across sectors.</em></h2>
+        <h2>
+          Built for brands
+          <br />
+          <em>across sectors.</em>
+        </h2>
       </div>
 
       <div class="industries-grid">
         {industries.map((industry, idx) => (
           <div class="industry-item">
-            <span class="industry-num">{String(idx + 1).padStart(2, '0')}</span>
+            <span class="industry-num">{String(idx + 1).padStart(2, "0")}</span>
             <span class="industry-name">{industry}</span>
           </div>
         ))}
@@ -692,7 +760,9 @@ const portfolioSchema = {
     <div class="brandwork-block">
       <div class="brandwork-head">
         <p class="section-label">04 — Brandwork</p>
-        <h2>Brands that <em>trusted us.</em></h2>
+        <h2>
+          Brands that <em>trusted us.</em>
+        </h2>
       </div>
 
       <div class="clients-grid">
@@ -715,7 +785,11 @@ const portfolioSchema = {
   <!-- CTA -->
   <section class="portfolio-cta">
     <p class="section-label dark-label">Like what you see?</p>
-    <h2 class="dark-heading">Let's create something<br /><em>amazing together.</em></h2>
+    <h2 class="dark-heading">
+      Let's create something
+      <br />
+      <em>amazing together.</em>
+    </h2>
     <div class="cta-actions">
       <a href="/contact-us" class="cta-button">
         Start a Project <span aria-hidden="true">↗</span>
@@ -725,8 +799,8 @@ const portfolioSchema = {
 </Layout>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -739,11 +813,13 @@ const portfolioSchema = {
    */
   function updateStickyOffsets() {
     const vh = window.innerHeight;
-    document.querySelectorAll<HTMLElement>('.showcase-panel').forEach((panel) => {
-      if (panel.style.display === 'none') return;
-      const overflow = Math.max(0, Math.ceil(panel.offsetHeight - vh));
-      panel.style.top = overflow > 0 ? `${-overflow}px` : '0px';
-    });
+    document
+      .querySelectorAll<HTMLElement>(".showcase-panel")
+      .forEach((panel) => {
+        if (panel.style.display === "none") return;
+        const overflow = Math.max(0, Math.ceil(panel.offsetHeight - vh));
+        panel.style.top = overflow > 0 ? `${-overflow}px` : "0px";
+      });
   }
 
   function buildStackAnimations() {
@@ -755,13 +831,15 @@ const portfolioSchema = {
     updateStickyOffsets();
 
     const visiblePanels = Array.from(
-      document.querySelectorAll<HTMLElement>('.showcase-panel')
-    ).filter((el) => el.style.display !== 'none');
+      document.querySelectorAll<HTMLElement>(".showcase-panel"),
+    ).filter((el) => el.style.display !== "none");
 
     // Reset any inline GSAP transforms on all inner wrappers first
-    document.querySelectorAll<HTMLElement>('.showcase-panel-inner').forEach((inner) => {
-      gsap.set(inner, { clearProps: 'transform,opacity' });
-    });
+    document
+      .querySelectorAll<HTMLElement>(".showcase-panel-inner")
+      .forEach((inner) => {
+        gsap.set(inner, { clearProps: "transform,opacity" });
+      });
 
     if (visiblePanels.length < 2) {
       ScrollTrigger.refresh();
@@ -769,12 +847,12 @@ const portfolioSchema = {
     }
 
     stackMm = gsap.matchMedia();
-    stackMm.add('(prefers-reduced-motion: no-preference)', () => {
+    stackMm.add("(prefers-reduced-motion: no-preference)", () => {
       const tweens: gsap.core.Tween[] = [];
 
       visiblePanels.forEach((panel, idx) => {
         if (idx >= visiblePanels.length - 1) return;
-        const inner = panel.querySelector<HTMLElement>('.showcase-panel-inner');
+        const inner = panel.querySelector<HTMLElement>(".showcase-panel-inner");
         const nextPanel = visiblePanels[idx + 1];
         if (!inner || !nextPanel) return;
 
@@ -782,11 +860,11 @@ const portfolioSchema = {
           scale: 0.94,
           opacity: 0.35,
           y: -22,
-          ease: 'none',
+          ease: "none",
           scrollTrigger: {
             trigger: nextPanel,
-            start: 'top bottom',
-            end: 'top top',
+            start: "top bottom",
+            end: "top top",
             scrub: true,
             invalidateOnRefresh: true,
           },
@@ -815,22 +893,23 @@ const portfolioSchema = {
   }
 
   function initPortfolioPage() {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    const panels = document.querySelectorAll<HTMLElement>('.showcase-panel');
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const panels = document.querySelectorAll<HTMLElement>(".showcase-panel");
 
     buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener("click", () => {
         buttons.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
         });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
 
-        const filter = btn.getAttribute('data-filter');
+        const filter = btn.getAttribute("data-filter");
         panels.forEach((panel) => {
-          const cat = panel.getAttribute('data-category');
-          panel.style.display = filter === 'All' || cat === filter ? '' : 'none';
+          const cat = panel.getAttribute("data-category");
+          panel.style.display =
+            filter === "All" || cat === filter ? "" : "none";
         });
 
         buildStackAnimations();
@@ -838,27 +917,33 @@ const portfolioSchema = {
     });
 
     // Recompute sticky offsets once lazy images inside panels finish loading
-    document.querySelectorAll<HTMLImageElement>('#showcase-stack img').forEach((img) => {
-      if (!img.complete) {
-        img.addEventListener('load', () => {
-          updateStickyOffsets();
-          ScrollTrigger.refresh();
-        }, { once: true });
-      }
-    });
+    document
+      .querySelectorAll<HTMLImageElement>("#showcase-stack img")
+      .forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener(
+            "load",
+            () => {
+              updateStickyOffsets();
+              ScrollTrigger.refresh();
+            },
+            { once: true },
+          );
+        }
+      });
 
     buildStackAnimations();
   }
 
-  window.addEventListener('resize', handleResize, { passive: true });
-  window.addEventListener('load', () => {
+  window.addEventListener("resize", handleResize, { passive: true });
+  window.addEventListener("load", () => {
     updateStickyOffsets();
     ScrollTrigger.refresh();
   });
-  document.addEventListener('DOMContentLoaded', initPortfolioPage);
-  document.addEventListener('astro:page-load', initPortfolioPage);
-  document.addEventListener('astro:before-swap', () => {
-    window.removeEventListener('resize', handleResize);
+  document.addEventListener("DOMContentLoaded", initPortfolioPage);
+  document.addEventListener("astro:page-load", initPortfolioPage);
+  document.addEventListener("astro:before-swap", () => {
+    window.removeEventListener("resize", handleResize);
     stackMm?.revert();
     stackMm = null;
   });
@@ -1187,7 +1272,7 @@ const portfolioSchema = {
   }
 
   .showcase-col li::before {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     top: 0.55em;
@@ -1308,7 +1393,9 @@ const portfolioSchema = {
     background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 14px;
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s ease;
   }
 
   .industry-item:hover {
@@ -1413,7 +1500,9 @@ const portfolioSchema = {
     color: var(--paper);
     border: 1px solid var(--blue-bell);
     padding: 1.15rem 2.25rem;
-    transition: background 0.3s ease, border-color 0.3s ease;
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
   }
 
   .cta-button:hover {
