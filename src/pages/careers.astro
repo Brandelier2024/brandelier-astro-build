@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { getJobs } from '../lib/wp';
+import { toCanonicalPath } from '../lib/seo';
 
 const jobs = await getJobs();
 
@@ -19,7 +20,7 @@ const perks = [
     title="Make work that"
     highlight="matters."
     description="Join a team of 20+ curious storytellers, designers, filmmakers, and digital strategists shaping the next generation of ambitious brands."
-    breadcrumb={[{ label: 'Careers', href: '/careers' }]}
+    breadcrumb={[{ label: 'Careers', href: '/careers/' }]}
   />
 
   <!-- Culture Section -->
@@ -61,11 +62,11 @@ const perks = [
                 <span class="tag-loc">{job.location}</span>
                 <span class="tag-exp">{job.experience}</span>
               </div>
-              <a href={job.href} class="job-title-link">
+              <a href={toCanonicalPath(job.href)} class="job-title-link">
                 <h3 class="job-title">{job.title}</h3>
               </a>
             </div>
-            <a href={job.href} class="apply-btn">
+            <a href={toCanonicalPath(job.href)} class="apply-btn">
               View & Apply <span>↗</span>
             </a>
           </div>

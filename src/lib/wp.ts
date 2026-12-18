@@ -11,6 +11,7 @@ export interface BlogPost {
   excerpt: string;
   date: string;
   rawDate: string;
+  modifiedDate?: string;
   category: string;
   categories: string[];
   image: string;
@@ -482,6 +483,7 @@ export function transformWpPost(post: any): BlogPost {
     excerpt,
     date: formatDate(post.date),
     rawDate: post.date,
+    modifiedDate: post.modified || post.date,
     category,
     categories,
     image,

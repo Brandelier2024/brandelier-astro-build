@@ -2,6 +2,7 @@
 // ServicePage.astro — Reusable layout for individual service sub-pages
 import Layout from '../layouts/Layout.astro';
 import PageHero from './PageHero.astro';
+import { toCanonicalPath, toCanonicalUrl } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -16,14 +17,31 @@ interface Props {
 }
 
 const { title, seoTitle, description, heroHighlight, heroDescription, features, benefits, process, otherServices } = Astro.props;
+const serviceUrl = toCanonicalUrl(Astro.url.pathname);
+const serviceSchema = [
+  {
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    "name": `${title} ${heroHighlight}`.trim(),
+    "description": description,
+    "url": serviceUrl,
+    "provider": {
+      "@id": "https://brandelier.in/#organization"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Pune"
+    }
+  }
+];
 ---
 
-<Layout title={seoTitle} description={description}>
+<Layout title={seoTitle} description={description} extraGraph={serviceSchema}>
   <PageHero
     title={title}
     highlight={heroHighlight}
     description={heroDescription}
-    breadcrumb={[{ label: 'Services', href: '/services' }, { label: title, href: '#' }]}
+    breadcrumb={[{ label: 'Services', href: '/services/' }, { label: title, href: '#' }]}
   />
 
   <!-- Features -->
@@ -84,7 +102,7 @@ const { title, seoTitle, description, heroHighlight, heroDescription, features, 
     <h2>Other services<br /><em>we offer.</em></h2>
     <div class="other-grid">
       {otherServices.map(s => (
-        <a href={s.href} class="other-card">
+        <a href={toCanonicalPath(s.href)} class="other-card">
           <span>{s.title}</span>
           <span class="other-arrow">↗</span>
         </a>
@@ -96,7 +114,7 @@ const { title, seoTitle, description, heroHighlight, heroDescription, features, 
   <section class="sp-cta">
     <p class="sp-label">Ready to get started?</p>
     <h2>Let's build<br /><em>something great.</em></h2>
-    <a href="/contact-us" class="cta-button">Start a Project <span aria-hidden="true">↗</span></a>
+    <a href="/contact-us/" class="cta-button">Start a Project <span aria-hidden="true">↗</span></a>
   </section>
 </Layout>
 

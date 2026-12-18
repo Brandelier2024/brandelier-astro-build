@@ -1,15 +1,30 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# 1. Content negotiation: If client accepts text/markdown on the homepage, serve index.md
+# 1. Force non-www + HTTPS in a single 301 permanent redirect
+RewriteCond %{HTTP_HOST} ^www\.brandelier\.in$ [NC]
+RewriteRule ^ https://brandelier.in%{REQUEST_URI} [R=301,L]
+
+# 2. Force HTTPS for non-www requests (direct SSL or reverse proxy)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://brandelier.in%{REQUEST_URI} [R=301,L]
+
+# 3. Content negotiation: If client accepts text/markdown on the homepage, serve index.md
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteRule ^$ /index.md [L]
 
-# 2. Content negotiation: If client accepts text/markdown and a matching .md file exists
+# 4. Content negotiation: If client accepts text/markdown and a matching .md file exists
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteCond %{DOCUMENT_ROOT}/$1.md -f
 RewriteRule ^(.*)/?$ /$1.md [L]
+
+# 5. Enforce trailing slash on HTML page URLs via 301 (skip files, extensions, API, _astro, .well-known)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !^/(api|_astro|\.well-known)(/|$) [NC]
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+RewriteRule ^(.+[^/])$ https://brandelier.in/$1/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -31,4 +46,3 @@ Header always set Content-Signal "search=yes, ai-train=no"
     Header append Link '</index.md>; rel="alternate"; type="text/markdown"'
 </FilesMatch>
 </IfModule>
-

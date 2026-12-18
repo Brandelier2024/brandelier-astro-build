@@ -409,7 +409,7 @@ const galleryItems = [
     wide: false,
   },
   {
-    image: imgBrewyard,
+    image: imgPiatto2,
     title: "Gourmet Café Campaign",
     tag: "Food Photography",
     wide: true,
@@ -507,50 +507,70 @@ const brandworkClients = brandworkClientEntries
     (item): item is { name: string; logo: ImageMetadata } => item !== null,
   );
 
-const portfolioSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      name: "Portfolio – Creative Work & Case Studies | Brandelier Pune",
-      url: "https://brandelier.in/portfolio",
-      description:
-        "Explore Brandelier Media Works case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing in Pune.",
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://brandelier.in/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Portfolio",
-          item: "https://brandelier.in/portfolio",
-        },
-      ],
-    },
-  ],
-};
+const portfolioExtraGraph = [
+  {
+    "@type": "CollectionPage",
+    "@id": "https://brandelier.in/portfolio/#collection",
+    name: "Portfolio – Creative Work & Case Studies | Brandelier Pune",
+    url: "https://brandelier.in/portfolio/",
+    description:
+      "Explore Brandelier Media Works case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing in Pune.",
+    isPartOf: { "@id": "https://brandelier.in/#website" },
+    about: { "@id": "https://brandelier.in/#organization" },
+    mainEntity: { "@id": "https://brandelier.in/portfolio/#case-studies" },
+  },
+  {
+    "@type": "ItemList",
+    "@id": "https://brandelier.in/portfolio/#case-studies",
+    name: "Brandelier MediaWorks LLP Case Studies",
+    numberOfItems: caseStudies.length,
+    itemListElement: caseStudies.map((cs, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        "@id": `https://brandelier.in/portfolio/#case-study-${index + 1}`,
+        name: `${cs.client} — ${cs.tagline}`,
+        genre: cs.category,
+        creator: { "@id": "https://brandelier.in/#organization" },
+        about: cs.client,
+        description: [...cs.services, ...cs.results].join(" "),
+        image: cs.images[0]?.src?.src
+          ? `https://brandelier.in${cs.images[0].src.src}`
+          : undefined,
+      },
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://brandelier.in/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Portfolio",
+        item: "https://brandelier.in/portfolio/",
+      },
+    ],
+  },
+];
 ---
 
 <Layout
   title="Portfolio – Case Studies & Creative Work in Pune | Brandelier"
   description="Explore Brandelier Media Works' portfolio — real case studies in reels, social media growth, culinary photography, packaging design, SEO, and performance marketing."
+  extraGraph={portfolioExtraGraph}
 >
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify(portfolioSchema)}
-  />
   <PageHero
     title="Work that"
     highlight="speaks."
     description="Real campaigns, commercial shoots, packaging systems, and measurable growth delivered for ambitious brands across Pune and beyond."
-    breadcrumb={[{ label: "Portfolio", href: "/portfolio" }]}
+    breadcrumb={[{ label: "Portfolio", href: "/portfolio/" }]}
   />
 
   <!-- 01: Case Studies -->
@@ -791,7 +811,7 @@ const portfolioSchema = {
       <em>amazing together.</em>
     </h2>
     <div class="cta-actions">
-      <a href="/contact-us" class="cta-button">
+      <a href="/contact-us/" class="cta-button">
         Start a Project <span aria-hidden="true">↗</span>
       </a>
     </div>

@@ -40,8 +40,8 @@ if (!isFormAvailable) {
     highlight={job.department}
     description={`We are hiring for our Pune studio. Explore the responsibilities, requirements, and apply directly below.`}
     breadcrumb={[
-      { label: "Careers", href: "/careers" },
-      { label: job.title, href: job.href },
+      { label: "Careers", href: "/careers/" },
+      { label: job.title, href: job.href.endsWith("/") ? job.href : `${job.href}/` },
     ]}
   />
 

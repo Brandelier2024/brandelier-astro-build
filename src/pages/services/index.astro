@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getPosts } from '../../lib/wp';
+import { toCanonicalPath } from '../../lib/seo';
 import planningImg from '../../assets/images/services/planning.webp';
 import websiteImg from '../../assets/images/services/website.webp';
 import seoImg from '../../assets/images/services/seo.webp';
@@ -14,7 +15,7 @@ const servicesData = [
     id: 'smm',
     number: '01',
     title: 'Social Media Marketing',
-    href: '/services/social-media-marketing',
+    href: '/services/social-media-marketing/',
     category: 'Audience & Engagement',
     image: planningImg,
     tagline: 'Turn digital attention into passionate brand advocacy and paying customers.',
@@ -28,7 +29,7 @@ const servicesData = [
     id: 'webdev',
     number: '02',
     title: 'Website Design & Development',
-    href: '/services/web-development',
+    href: '/services/web-development/',
     category: 'Architecture & UI/UX',
     image: websiteImg,
     tagline: 'High-speed, conversion-engineered digital flagships crafted to scale.',
@@ -42,7 +43,7 @@ const servicesData = [
     id: 'seo',
     number: '03',
     title: 'SEO Optimization',
-    href: '/services/seo-optimization',
+    href: '/services/seo-optimization/',
     category: 'Organic Dominance',
     image: seoImg,
     tagline: 'Claim dominant organic search real estate right where your high-intent buyers search.',
@@ -56,7 +57,7 @@ const servicesData = [
     id: 'video',
     number: '04',
     title: 'Videography & Photography',
-    href: '/services/videography-photography',
+    href: '/services/videography-photography/',
     category: 'Visual Storytelling',
     image: shootImg,
     tagline: 'Cinematic visual production that halts the scroll and etches your brand into memory.',
@@ -70,7 +71,7 @@ const servicesData = [
     id: 'content',
     number: '05',
     title: 'Content Marketing',
-    href: '/services/content-marketing',
+    href: '/services/content-marketing/',
     category: 'Thought Leadership',
     image: podcastImg,
     tagline: 'Strategic content engines that educate, convert, and nurture lifelong customer relationships.',
@@ -84,7 +85,7 @@ const servicesData = [
     id: 'branding',
     number: '06',
     title: 'Branding & Design',
-    href: '/services/brand-design',
+    href: '/services/brand-design/',
     category: 'Brand Systems & Design',
     image: brandImg,
     tagline: 'Timeless visual identity systems that position you as the undeniable market leader.',
@@ -170,7 +171,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
     title="Strategy meets"
     highlight="execution."
     description="Brandelier provides digital marketing services in Pune that blend strategy, storytelling, and technology to bring your brand to life. From content to code, we’re here to elevate your digital identity."
-    breadcrumb={[{ label: 'Services', href: '/services' }]}
+    breadcrumb={[{ label: 'Services', href: '/services/' }]}
   />
 
   <div class="services-page-wrapper">
@@ -264,7 +265,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
             </div>
 
             <div class="spotlight-footer">
-              <a href="/services/social-media-marketing" class="spotlight-action-btn" id="spotlightActionBtn">
+              <a href="/services/social-media-marketing/" class="spotlight-action-btn" id="spotlightActionBtn">
                 Explore Full Service Page <span aria-hidden="true">↗</span>
               </a>
               <button class="spotlight-jump-btn" id="spotlightJumpBtn" type="button" data-target="service-card-01">
@@ -383,7 +384,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
           </p>
         </div>
         <div class="banner-cta">
-          <a href="/contact-us" class="banner-btn">Get In Touch <span aria-hidden="true">↗</span></a>
+          <a href="/contact-us/" class="banner-btn">Get In Touch <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -431,7 +432,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
           <p class="section-label">Knowledge & Growth</p>
           <h2>Latest <em>Blogs</em></h2>
         </div>
-        <a href="/blog" class="view-all-blogs-link">Explore All Articles ↗</a>
+        <a href="/blog/" class="view-all-blogs-link">Explore All Articles ↗</a>
       </div>
 
       <div class="blogs-grid">
@@ -448,8 +449,8 @@ const latestBlogs = allWpPosts.slice(0, 3);
             </div>
             <div class="blog-info">
               <span class="blog-date">{blog.date}</span>
-              <h3 class="blog-title"><a href={blog.href}>{blog.title}</a></h3>
-              <a href={blog.href} class="blog-read-more">Read Insight <span aria-hidden="true">→</span></a>
+              <h3 class="blog-title"><a href={toCanonicalPath(blog.href)}>{blog.title}</a></h3>
+              <a href={toCanonicalPath(blog.href)} class="blog-read-more">Read Insight <span aria-hidden="true">→</span></a>
             </div>
           </article>
         ))}
@@ -463,7 +464,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
       <p class="section-label">Ready to scale?</p>
       <h2>Ready to grow your brand with one of the best<br /><em>digital marketing agencies in Pune?</em></h2>
       <p class="cta-sub">Let’s bring your ideas to life. Whether you need a full-stack marketing plan or just a new website, we’re ready to build, scale, and grow with you.</p>
-      <a href="/contact-us" class="cta-button">Book Consultation <span aria-hidden="true">↗</span></a>
+      <a href="/contact-us/" class="cta-button">Book Consultation <span aria-hidden="true">↗</span></a>
     </section>
 
   </div>
@@ -1766,7 +1767,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'smm',
         number: '01',
         title: 'Social Media Marketing',
-        href: '/services/social-media-marketing',
+        href: '/services/social-media-marketing/',
         category: 'Audience & Engagement',
         tagline: 'Turn digital attention into passionate brand advocacy and paying customers.',
         description: 'Build your brand voice, grow your audience, and drive real engagement across platforms. We manage your social presence with strategic content, community management, and targeted campaigns.',
@@ -1779,7 +1780,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'webdev',
         number: '02',
         title: 'Website Design & Development',
-        href: '/services/web-development',
+        href: '/services/web-development/',
         category: 'Architecture & UI/UX',
         tagline: 'High-speed, conversion-engineered digital flagships crafted to scale.',
         description: 'We build more than websites — we craft seamless digital journeys. Our web development services help brands convert, connect, and grow with beautiful, high-performance sites.',
@@ -1792,7 +1793,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'seo',
         number: '03',
         title: 'SEO Optimization',
-        href: '/services/seo-optimization',
+        href: '/services/seo-optimization/',
         category: 'Organic Dominance',
         tagline: 'Claim dominant organic search real estate right where your high-intent buyers search.',
         description: 'Dominate search rankings with data-driven SEO strategies. We optimize your digital presence to drive organic traffic, increase visibility, and generate quality leads.',
@@ -1805,7 +1806,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'video',
         number: '04',
         title: 'Videography & Photography',
-        href: '/services/videography-photography',
+        href: '/services/videography-photography/',
         category: 'Visual Storytelling',
         tagline: 'Cinematic visual production that halts the scroll and etches your brand into memory.',
         description: 'Visual storytelling that captures your brand essence. From product shoots to cinematic brand films, we produce content that makes audiences stop, watch, and remember.',
@@ -1818,7 +1819,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'content',
         number: '05',
         title: 'Content Marketing',
-        href: '/services/content-marketing',
+        href: '/services/content-marketing/',
         category: 'Thought Leadership',
         tagline: 'Strategic content engines that educate, convert, and nurture lifelong customer relationships.',
         description: 'Stories, systems, and useful content that keep your brand in motion. We create and distribute compelling content that educates, entertains, and converts your audience.',
@@ -1831,7 +1832,7 @@ const latestBlogs = allWpPosts.slice(0, 3);
         id: 'branding',
         number: '06',
         title: 'Branding & Design',
-        href: '/services/brand-design',
+        href: '/services/brand-design/',
         category: 'Brand Systems & Design',
         tagline: 'Timeless visual identity systems that position you as the undeniable market leader.',
         description: 'Create a powerful visual identity that resonates with your audience. From logos to complete brand guidelines, we design identities that stand the test of time.',

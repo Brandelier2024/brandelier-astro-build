@@ -7,27 +7,28 @@ interface Props {
 const { darkHero } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const isHome = currentPath === '/' || currentPath === '';
-const isInnerBlogPost = currentPath.startsWith('/blog/') && currentPath !== '/blog' && currentPath !== '/blog/';
+const normalizedCurrentPath = currentPath === '/' ? '/' : `${currentPath.replace(/\/+$/, '')}/`;
+const isHome = normalizedCurrentPath === '/';
+const isInnerBlogPost = normalizedCurrentPath.startsWith('/blog/') && normalizedCurrentPath !== '/blog/';
 const isDarkHero = darkHero !== undefined ? darkHero : (!isHome && !isInnerBlogPost);
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about-us' },
-  { label: 'Services', href: '/services', hasDropdown: true },
-  { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Careers', href: '/careers' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact-us' },
+  { label: 'About', href: '/about-us/' },
+  { label: 'Services', href: '/services/', hasDropdown: true },
+  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Careers', href: '/careers/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Contact', href: '/contact-us/' },
 ];
 
 const serviceItems = [
-  { title: 'Social Media Marketing', href: '/services/social-media-marketing', desc: 'Strategy, viral content & community growth', num: '01' },
-  { title: 'Web Development', href: '/services/web-development', desc: 'High-speed custom websites & conversions', num: '02' },
-  { title: 'SEO Optimization', href: '/services/seo-optimization', desc: 'First page rankings & organic visibility', num: '03' },
-  { title: 'Videography & Photography', href: '/services/videography-photography', desc: 'Cinematic brand films & visual stories', num: '04' },
-  { title: 'Content Marketing', href: '/services/content-marketing', desc: 'Copywriting, storytelling & growth content', num: '05' },
-  { title: 'Brand Design', href: '/services/brand-design', desc: 'Brand identity, logos & visual design systems', num: '06' },
+  { title: 'Social Media Marketing', href: '/services/social-media-marketing/', desc: 'Strategy, viral content & community growth', num: '01' },
+  { title: 'Web Development', href: '/services/web-development/', desc: 'High-speed custom websites & conversions', num: '02' },
+  { title: 'SEO Optimization', href: '/services/seo-optimization/', desc: 'First page rankings & organic visibility', num: '03' },
+  { title: 'Videography & Photography', href: '/services/videography-photography/', desc: 'Cinematic brand films & visual stories', num: '04' },
+  { title: 'Content Marketing', href: '/services/content-marketing/', desc: 'Copywriting, storytelling & growth content', num: '05' },
+  { title: 'Brand Design', href: '/services/brand-design/', desc: 'Brand identity, logos & visual design systems', num: '06' },
 ];
 ---
 
@@ -51,11 +52,11 @@ const serviceItems = [
             <div class="dropdown-glass">
               <div class="dropdown-top-bar">
                 <span class="dropdown-badge">Our Core Services</span>
-                <a href="/services" class="dropdown-all-link">Overview & All Services →</a>
+                <a href="/services/" class="dropdown-all-link">Overview & All Services →</a>
               </div>
               <div class="dropdown-grid">
                 {serviceItems.map(item => (
-                  <a href={item.href} class:list={['dropdown-item', { active: currentPath === item.href }]}>
+                  <a href={item.href} class:list={['dropdown-item', { active: normalizedCurrentPath === item.href }]}>
                     <span class="dropdown-num">{item.num}</span>
                     <div class="dropdown-info">
                       <span class="dropdown-item-title">{item.title}</span>
@@ -69,7 +70,7 @@ const serviceItems = [
           </div>
         </div>
       ) : (
-        <a href={link.href} class:list={['nav-link', { active: currentPath === link.href }]}>{link.label}</a>
+        <a href={link.href} class:list={['nav-link', { active: normalizedCurrentPath === link.href }]}>{link.label}</a>
       )
     ))}
   </nav>
@@ -77,7 +78,7 @@ const serviceItems = [
   <div class="header-right-actions">
     
 
-    <a class="header-cta" href="/contact-us">Start a project <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="/contact-us/">Start a project <span aria-hidden="true">↗</span></a>
     <!-- Desktop Swipe to Call UI Widget -->
     <div class="swipe-call-ui desktop-swipe-call" title="Swipe right to call Brandelier">
       <div class="call-background">
@@ -122,7 +123,7 @@ const serviceItems = [
               </svg>
             </button>
             <div class="mobile-accordion-content" id="mobile-services-content">
-              <a href="/services" class="mobile-sublink overview-sublink">Overview & All Services →</a>
+              <a href="/services/" class="mobile-sublink overview-sublink">Overview & All Services →</a>
               {serviceItems.map(item => (
                 <a href={item.href} class="mobile-sublink">
                   <span class="sub-num">{item.num}</span>
@@ -132,10 +133,10 @@ const serviceItems = [
             </div>
           </div>
         ) : (
-          <a href={link.href} class:list={['mobile-nav-link', { active: currentPath === link.href }]}>{link.label}</a>
+          <a href={link.href} class:list={['mobile-nav-link', { active: normalizedCurrentPath === link.href }]}>{link.label}</a>
         )
       ))}
-      <a href="/contact-us" class="mobile-nav-cta">Start a project <span aria-hidden="true">↗</span></a>
+      <a href="/contact-us/" class="mobile-nav-cta">Start a project <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </div>

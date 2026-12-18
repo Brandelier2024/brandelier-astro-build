@@ -3,6 +3,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollAnimations from "../components/ScrollAnimations.astro";
+import { SITE_ORIGIN, toCanonicalUrl } from "../lib/seo";
 import "../styles/global.css";
 
 interface Props {
@@ -11,47 +12,61 @@ interface Props {
   image?: string;
   canonical?: string;
   type?: string;
+  robots?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  extraGraph?: Record<string, any>[];
   darkHero?: boolean;
 }
 
 const {
   title,
-  description = "Brandelier Media Works is a results-driven digital marketing company in Pune offering SEO, social media, branding & web services to grow your business online.",
+  description = "Brandelier MediaWorks LLP is a digital marketing company in Pune offering SEO, web development, branding, social media & content production.",
   image = "/fallback-placeholder.webp",
   canonical,
   type = "website",
+  robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  publishedTime,
+  modifiedTime,
+  extraGraph = [],
   darkHero,
 } = Astro.props;
 
-const canonicalUrl =
-  canonical ||
-  (Astro.site
-    ? new URL(Astro.url.pathname, Astro.site).href
-    : `https://brandelier.in${Astro.url.pathname}`);
+const canonicalUrl = toCanonicalUrl(canonical || Astro.url.pathname);
 
 const ogImageUrl = image.startsWith("http")
   ? image
-  : new URL(image, Astro.site || "https://brandelier.in").href;
+  : new URL(image, SITE_ORIGIN).href;
 
+// Note: foundingDate "2024-05-19" reflects the official Brandelier MediaWorks LLP
+// incorporation date with MCA / ROC Pune (CIN: ACH-2479), which is distinct from
+// earlier brand history referenced in editorial copy.
 const schemaData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
       "@id": "https://brandelier.in/#organization",
-      "name": "Brandelier Media Works",
-      "alternateName": "Brandelier",
+      "name": "Brandelier MediaWorks LLP",
+      "alternateName": ["Brandelier", "Brandelier Media Works"],
       "legalName": "Brandelier MediaWorks LLP",
-      "url": "https://brandelier.in",
+      "url": "https://brandelier.in/",
       "logo": "https://brandelier.in/favicon.png",
       "image": "https://brandelier.in/fallback-placeholder.webp",
-      "description": "Brandelier Media Works is a results-driven digital marketing company in Pune offering SEO, social media, branding & web services to grow your business online.",
-      "telephone": "+91 70586 70837",
+      "description": "Brandelier MediaWorks LLP is a digital marketing company in Pune offering SEO, web development, branding, social media & content production.",
+      "telephone": "+91-70586-70837",
       "email": "Info@brandelier.in",
+      "foundingDate": "2024-05-19",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "CIN",
+        "name": "Ministry of Corporate Affairs (ROC Pune)",
+        "value": "ACH-2479"
+      },
       "priceRange": "$$",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Office number 124, VJ IndieLife, Vardayani Society, Pashan",
+        "streetAddress": "Office no. 124, VJ IndieLife, Vardayani Society, Pashan",
         "addressLocality": "Pune",
         "addressRegion": "Maharashtra",
         "postalCode": "411021",
@@ -62,10 +77,20 @@ const schemaData = {
         "latitude": 18.5583,
         "longitude": 73.7844
       },
+      "areaServed": [
+        { "@type": "City", "name": "Pune" },
+        { "@type": "State", "name": "Maharashtra" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "founder": [
+        { "@type": "Person", "name": "Gaurav Pawar" },
+        { "@type": "Person", "name": "Rushikesh Patil" }
+      ],
       "sameAs": [
         "https://www.instagram.com/brandelier.in/",
         "https://www.linkedin.com/company/brandelier-in/",
-        "https://www.facebook.com/brandelier"
+        "https://www.facebook.com/brandelier",
+        "https://linktr.ee/brandelier"
       ],
       "openingHoursSpecification": [
         {
@@ -87,18 +112,34 @@ const schemaData = {
     {
       "@type": "WebSite",
       "@id": "https://brandelier.in/#website",
-      "url": "https://brandelier.in",
-      "name": "Brandelier Media Works",
+      "url": "https://brandelier.in/",
+      "name": "Brandelier MediaWorks LLP",
+      "inLanguage": "en-IN",
       "publisher": {
         "@id": "https://brandelier.in/#organization"
       }
-    }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl}#webpage`,
+      "url": canonicalUrl,
+      "name": title,
+      "description": description,
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://brandelier.in/#website"
+      },
+      "about": {
+        "@id": "https://brandelier.in/#organization"
+      }
+    },
+    ...extraGraph
   ]
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,17 +148,25 @@ const schemaData = {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#00003e" />
     <meta name="google-site-verification" content="5IhsdSGcroSig_2nTP-qu_FQX9dScRKyDYhgzTEUeJ0" />
 
     <!-- Open Graph (Facebook / LinkedIn) -->
-    <meta property="og:site_name" content="Brandelier Media Works" />
+    <meta property="og:site_name" content="Brandelier MediaWorks LLP" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content={type} />
     <meta property="og:image" content={ogImageUrl} />
+    {type === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {type === "article" && (modifiedTime || publishedTime) && (
+      <meta property="article:modified_time" content={modifiedTime || publishedTime} />
+    )}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -207,12 +256,12 @@ const schemaData = {
               execute: async function() {
                 return {
                   services: [
-                    { name: 'Social Media Marketing', url: 'https://brandelier.in/services/social-media-marketing' },
-                    { name: 'Web Development', url: 'https://brandelier.in/services/web-development' },
-                    { name: 'SEO Optimization', url: 'https://brandelier.in/services/seo-optimization' },
-                    { name: 'Videography & Photography', url: 'https://brandelier.in/services/videography-photography' },
-                    { name: 'Content Marketing', url: 'https://brandelier.in/services/content-marketing' },
-                    { name: 'Brand Design', url: 'https://brandelier.in/services/brand-design' }
+                    { name: 'Social Media Marketing', url: 'https://brandelier.in/services/social-media-marketing/' },
+                    { name: 'Web Development', url: 'https://brandelier.in/services/web-development/' },
+                    { name: 'SEO Optimization', url: 'https://brandelier.in/services/seo-optimization/' },
+                    { name: 'Videography & Photography', url: 'https://brandelier.in/services/videography-photography/' },
+                    { name: 'Content Marketing', url: 'https://brandelier.in/services/content-marketing/' },
+                    { name: 'Brand Design', url: 'https://brandelier.in/services/brand-design/' }
                   ]
                 };
               }

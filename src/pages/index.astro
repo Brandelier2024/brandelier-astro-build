@@ -6,6 +6,7 @@ import BeaneryModal from "../components/BeaneryModal.astro";
 import CampaignAnalytics from "../components/CampaignAnalytics.astro";
 import BrandReveal from "../components/BrandReveal.astro";
 import { getPosts } from "../lib/wp";
+import { toCanonicalPath } from "../lib/seo";
 // import onSetImage from "../assets/images/hero/IMG20261012162800.jpg.webp";
 
 const services = [
@@ -13,37 +14,37 @@ const services = [
     "01",
     "Performance Marketing",
     "Campaigns engineered to turn attention into measurable growth.",
-    "/services/social-media-marketing",
+    "/services/social-media-marketing/",
   ],
   [
     "02",
     "Social Media Growth",
     "A sharper social presence built around your audience and your voice.",
-    "/services/social-media-marketing",
+    "/services/social-media-marketing/",
   ],
   [
     "03",
     "Content Marketing",
     "Stories, systems, and useful content that keep your brand in motion.",
-    "/services/content-marketing",
+    "/services/content-marketing/",
   ],
   [
     "04",
     "Web Development",
     "Beautiful, functional, user-first digital experiences.",
-    "/services/web-development",
+    "/services/web-development/",
   ],
   [
     "05",
     "Brand Strategy",
     "A clear point of view that makes every future decision easier.",
-    "/services/brand-design",
+    "/services/brand-design/",
   ],
   [
     "06",
     "SEO Optimization",
     "Thoughtful digital experiences that help more visits become action.",
-    "/services/seo-optimization",
+    "/services/seo-optimization/",
   ],
 ];
 
@@ -94,7 +95,7 @@ const featuredBlogs = allWpPosts.slice(0, 3);
 
 <Layout
   title="Best Digital Marketing Company in Pune | Brandelier.in"
-  description="Brandelier Media Works is a results-driven digital marketing company in Pune offering SEO, social media, branding & web services to grow your business online."
+  description="Brandelier MediaWorks LLP is a digital marketing company in Pune offering SEO, web development, branding, social media & content production."
 >
   <!-- Brand Reveal Intro Animation -->
   <BrandReveal />
@@ -124,7 +125,7 @@ const featuredBlogs = allWpPosts.slice(0, 3);
           years of experience and a team of 20+ professionals, we make brands
           impossible to ignore.
         </p>
-        <a class="text-link dark-link" href="/contact-us">
+        <a class="text-link dark-link" href="/contact-us/">
           Let's make something matter <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -241,7 +242,7 @@ const featuredBlogs = allWpPosts.slice(0, 3);
           designers, and growth strategists to join our studio in Pune.
         </p>
         <div class="careers-teaser-actions">
-          <a href="/careers" class="text-link">
+          <a href="/careers/" class="text-link">
             Explore open positions <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -260,13 +261,13 @@ const featuredBlogs = allWpPosts.slice(0, 3);
           <em>the studio.</em>
         </h2>
       </div>
-      <a href="/blog" class="text-link view-all-link">
+      <a href="/blog/" class="text-link view-all-link">
         All articles <span aria-hidden="true">↗</span>
       </a>
     </div>
     <div class="home-blog-grid">
       {featuredBlogs.map((post) => (
-        <a href={post.href} class="home-blog-card">
+        <a href={toCanonicalPath(post.href)} class="home-blog-card">
           <div class="home-blog-image">
             <img
               src={post.image || "/fallback-placeholder.webp"}

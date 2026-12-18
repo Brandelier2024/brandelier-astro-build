@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/PageHero.astro";
 import { getPosts, type BlogPost } from "../lib/wp";
+import { toCanonicalPath } from "../lib/seo";
 
 // Fetch live blog posts from Headless WordPress (cms.brandelier.in)
 const articles: BlogPost[] = await getPosts();
@@ -23,7 +24,7 @@ const allCategories = [
     title="Insights,"
     highlight="ideas & craft."
     description="Fresh perspectives on marketing, design, storytelling, and digital growth from the Brandelier team."
-    breadcrumb={[{ label: "Blog", href: "/blog" }]}
+    breadcrumb={[{ label: "Blog", href: "/blog/" }]}
   />
 
   <section class="blog-section">
@@ -31,7 +32,7 @@ const allCategories = [
       featured && (
         <article class="featured-post">
           <div class="featured-img-wrap">
-            <a href={featured.href}>
+            <a href={toCanonicalPath(featured.href)}>
               <img
                 src={featured.image || '/fallback-placeholder.webp'}
                 alt={featured.title}
@@ -49,7 +50,7 @@ const allCategories = [
             </div>
             <h2>{featured.title}</h2>
             <p>{featured.excerpt}</p>
-            <a href={featured.href} class="read-more-link">
+            <a href={toCanonicalPath(featured.href)} class="read-more-link">
               Read Full Story <span>↗</span>
             </a>
           </div>
@@ -92,7 +93,7 @@ const allCategories = [
             data-categories={JSON.stringify(article.categories)}
           >
             <div class="article-thumb">
-              <a href={article.href} class="card-link">
+              <a href={toCanonicalPath(article.href)} class="card-link">
                 <img
                   src={article.image || '/fallback-placeholder.webp'}
                   alt={article.title}
@@ -108,11 +109,11 @@ const allCategories = [
                 <span>·</span>
                 <span>{article.readTime}</span>
               </div>
-              <a href={article.href}>
+              <a href={toCanonicalPath(article.href)}>
                 <h3>{article.title}</h3>
               </a>
               <p>{article.excerpt}</p>
-              <a href={article.href} class="card-link">
+              <a href={toCanonicalPath(article.href)} class="card-link">
                 Read Article <span>↗</span>
               </a>
             </div>

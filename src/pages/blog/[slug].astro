@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getPosts, type BlogPost } from "../../lib/wp";
+import { toCanonicalPath, toCanonicalUrl } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -24,14 +25,48 @@ const { post, allPosts } = Astro.props;
 const sanitizedPostContent = (post.content || '')
   .replace(/<h1(\b[^>]*)>/gi, '<h2>')
   .replace(/<\/h1>/gi, '</h2>');
+
+const postCanonical = toCanonicalUrl(`https://brandelier.in/blog/${post.slug}/`);
+const postOgImage = post.seo?.ogImage || post.image || "/fallback-placeholder.webp";
+const postAbsoluteImage = postOgImage.startsWith("http")
+  ? postOgImage
+  : `https://brandelier.in${postOgImage.startsWith("/") ? "" : "/"}${postOgImage}`;
+
+const blogPostSchema = [
+  {
+    "@type": "BlogPosting",
+    "@id": `${postCanonical}#article`,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${postCanonical}#webpage`
+    },
+    "headline": post.seo?.title || post.title,
+    "description": post.seo?.description || post.excerpt,
+    "image": postAbsoluteImage,
+    "datePublished": post.rawDate,
+    "dateModified": post.modifiedDate || post.rawDate,
+    "author": {
+      "@type": "Organization",
+      "name": post.author || "Brandelier MediaWorks LLP",
+      "@id": "https://brandelier.in/#organization"
+    },
+    "publisher": {
+      "@id": "https://brandelier.in/#organization"
+    },
+    "inLanguage": "en-IN"
+  }
+];
 ---
 
 <Layout
   title={post.seo?.title || `${post.title} | Brandelier Media Works`}
   description={post.seo?.description || post.excerpt}
-  image={post.seo?.ogImage || post.image}
-  canonical={post.seo?.canonical || `https://brandelier.in/blog/${post.slug}`}
+  image={postOgImage}
+  canonical={postCanonical}
   type="article"
+  publishedTime={post.rawDate}
+  modifiedTime={post.modifiedDate || post.rawDate}
+  extraGraph={blogPostSchema}
   darkHero={false}
 >
   <div class="single-post-page">
@@ -41,7 +76,7 @@ const sanitizedPostContent = (post.content || '')
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span class="sep" aria-hidden="true">→</span>
-          <a href="/blog">Blog</a>
+          <a href="/blog/">Blog</a>
           <span class="sep" aria-hidden="true">→</span>
           <span class="current" aria-current="page">{post.category}</span>
         </nav>
@@ -118,7 +153,7 @@ const sanitizedPostContent = (post.content || '')
               performance marketing agency based in Pune. We help ambitious
               businesses build memorable identities and sustainable growth.
             </p>
-            <a href="/about-us" class="author-learn-more"
+            <a href="/about-us/" class="author-learn-more"
               >Learn more about our team ↗</a
             >
           </div>
@@ -126,7 +161,7 @@ const sanitizedPostContent = (post.content || '')
 
         <!-- Share / Back Link -->
         <div class="article-navigation-bar">
-          <a href="/blog" class="back-to-blog-btn">
+          <a href="/blog/" class="back-to-blog-btn">
             <span aria-hidden="true">←</span> Back to all articles
           </a>
           <div class="share-actions">
@@ -153,7 +188,7 @@ const sanitizedPostContent = (post.content || '')
               Let's collaborate to build high-performance campaigns and standout
               creative work.
             </p>
-            <a href="/contact-us" class="sidebar-cta-btn">
+            <a href="/contact-us/" class="sidebar-cta-btn">
               Get in Touch <span>↗</span>
             </a>
           </div>
@@ -164,7 +199,7 @@ const sanitizedPostContent = (post.content || '')
                 <h4>More from the Studio</h4>
                 <div class="related-list">
                   {allPosts.map((related) => (
-                    <a href={related.href} class="related-item">
+                    <a href={toCanonicalPath(related.href)} class="related-item">
                       <span class="related-cat">{related.category}</span>
                       <span class="related-title">{related.title}</span>
                       <span class="related-date">{related.date}</span>
@@ -192,7 +227,7 @@ const sanitizedPostContent = (post.content || '')
 
             <div class="bottom-related-grid">
               {allPosts.map((item) => (
-                <a href={item.href} class="related-card">
+                <a href={toCanonicalPath(item.href)} class="related-card">
                   {item.image && (
                     <div class="related-card-img">
                       <img
@@ -227,8 +262,8 @@ const sanitizedPostContent = (post.content || '')
           high-impact digital campaigns.
         </p>
         <div class="cta-buttons">
-          <a href="/contact-us" class="cta-primary-btn">Let's Talk ↗</a>
-          <a href="/services" class="cta-secondary-btn">Explore Services</a>
+          <a href="/contact-us/" class="cta-primary-btn">Let's Talk ↗</a>
+          <a href="/services/" class="cta-secondary-btn">Explore Services</a>
         </div>
       </div>
     </section>
